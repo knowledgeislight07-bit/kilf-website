@@ -23,6 +23,12 @@
   --gold-text: #8a6414;    /* small accent text, 4.9:1 on paper */
   --gold-soft: #e9d7a8;    /* gold on dark */
 
+  /* blush from the org's outreach flyers (Sisters' Circle, Ramadan Renewal);
+     used only on sisters-facing moments */
+  --blush: #f5e6df;
+  --blush-line: rgba(140, 66, 56, .16);
+  --rose-text: #8c4238;    /* 5.4:1 on blush */
+
   --serif: "Fraunces", Georgia, "Times New Roman", serif;
   --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --arabic: "Amiri", "Traditional Arabic", serif;
@@ -88,7 +94,7 @@ strong { font-weight: 600; }
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: var(--header); gap: 16px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
-.brand img { border-radius: 50%; width: 44px; height: 44px; }
+.brand .brand-mark { width: 40px; height: 40px; }
 .brand-name { font: 500 1.125rem/1.15 var(--serif); font-variation-settings: "opsz" 24; }
 .brand-name span { display: block; font: 400 .8125rem/1.3 var(--sans); color: var(--muted); }
 .site-nav > ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; }
@@ -284,6 +290,14 @@ strong { font-weight: 600; }
 .closing .actions { margin-top: 0; }
 .closing .kicker { color: var(--gold-soft); }
 
+/* Blush moments */
+.section-blush, .program.blush, .page-head.blush { background: var(--blush); }
+.page-head.blush { border-bottom-color: var(--blush-line); }
+.program.blush { border-color: var(--blush-line); }
+.section-blush .kicker, .program.blush .kicker, .page-head.blush .kicker { color: var(--rose-text); }
+.section-blush cite { color: #7a5a53; }
+.program.blush .ruled > li, .page-head.blush + .section .ruled > li { border-color: var(--line); }
+
 /* Flyers */
 .flyer { margin: 0; }
 .flyer img { border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(22, 48, 46, .08); }
@@ -329,7 +343,9 @@ textarea { min-height: 160px; resize: vertical; }
 .site-footer { background: var(--ink-deep); color: rgba(255,255,255,.72); border-top: 1px solid rgba(255,255,255,.08); }
 .closing + .site-footer .footer-grid { border-top: 1px solid rgba(255,255,255,.1); }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 48px; padding-top: 64px; padding-bottom: 48px; }
-.site-footer .brand { color: #fff; margin-bottom: 20px; }
+.footer-brand { display: flex; align-items: flex-end; gap: 20px; margin-bottom: 24px; color: #fff; }
+.footer-brand img { width: 93px; height: 112px; }
+.footer-brand .brand-name { font-size: 1.25rem; padding-bottom: 8px; }
 .site-footer .brand-name span { color: rgba(255,255,255,.6); }
 .footer-about p { max-width: 32em; font-size: .9375rem; }
 .footer-h { font: 500 .9375rem/1.4 var(--sans); color: var(--gold-soft); margin: 8px 0 16px; }

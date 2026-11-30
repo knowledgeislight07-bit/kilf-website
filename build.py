@@ -27,6 +27,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 OUT = ROOT / "dist"
+KIT = ROOT / "brand" / "kit"
+BRAND_FILES = ["favicon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png",
+               "og-image.png", "mark-mihrab-reversed.svg", "mark-mihrab-color.svg"]
 
 META_RE = re.compile(r"^\s*<!--meta\s*(\{.*?\})\s*-->", re.S)
 IF_RE = re.compile(r"\{\{#if ([\w.]+)\}\}(.*?)(?:\{\{else\}\}(.*?))?\{\{/if\}\}", re.S)
@@ -93,8 +96,8 @@ def org_ld(site):
         "name": site["site_name"],
         "alternateName": ["Knowledge Is Light", "KILF"],
         "url": site["site_url"] + "/",
-        "logo": site["site_url"] + "/assets/img/logo-512.png",
-        "image": site["site_url"] + "/assets/img/og-image.jpg",
+        "logo": site["site_url"] + "/assets/brand/icon-512.png",
+        "image": site["site_url"] + "/assets/brand/og-image.png",
         "description": "A Florida 501(c)(3) nonprofit offering online Quran and Islamic Studies "
                        "education, mentoring, and community programs for Muslim women and girls.",
         "email": site["email"],
@@ -134,9 +137,14 @@ def main():
 
     # static files
     shutil.copytree(SRC / "assets", OUT / "assets")
-    for f in SRC.iterdir():  # favicon.ico, _redirects, _headers, etc.
+    for f in SRC.iterdir():  # _redirects, _headers, etc.
         if f.is_file() and f.name != "_layout.html":
             shutil.copy2(f, OUT / f.name)
+    # Logo files come straight from the brand kit (single source: brand/tools/kit.py)
+    (OUT / "assets/brand").mkdir(parents=True)
+    for name in BRAND_FILES:
+        shutil.copy2(KIT / name, OUT / "assets/brand" / name)
+    shutil.copy2(KIT / "favicon.ico", OUT / "favicon.ico")
 
     sitemap = []
     for page_file in sorted((SRC / "pages").rglob("*.html")):
@@ -174,7 +182,7 @@ def main():
         ctx["canonical"] = canonical
         ctx["page_title"] = escape(meta["title"])
         ctx["page_description"] = escape(meta["description"])
-        ctx["og_image"] = site_url + meta.get("image", "/assets/img/og-image.jpg")
+        ctx["og_image"] = site_url + meta.get("image", "/assets/brand/og-image.png")
         ctx["robots"] = "noindex" if meta.get("noindex") or preview_url else "index, follow, max-image-preview:large"
         ctx["json_ld"] = "\n".join(
             '<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>" for x in ld
