@@ -110,6 +110,70 @@ def org_ld(site):
     }
 
 
+CANVA_ORDER = ["/", "/about/", "/islamic-foundations-program/",
+               "/islamic-foundations-program/year-1/", "/islamic-foundations-program/year-2/",
+               "/islamic-foundations-program/year-3/", "/islamic-foundations-program/year-4/",
+               "/sisters-circles/", "/community-programs/", "/enroll/", "/tuition/", "/contact/"]
+
+CANVA_GUIDE = """<section class="canva-page canva-guide" data-document-role="page" data-label="How to suggest changes">
+  <div class="wrap">
+    <span class="kicker">Knowledge Is Light Foundation website</span>
+    <h1>How to suggest changes</h1>
+    <p class="lead">Each page after this one is a copy of a page on the website. Edit it like any Canva design.
+    Your changes don’t go live on their own: they get applied to the real website afterwards.</p>
+    <ol class="ruled">
+      <li><span><strong>Change the wording</strong> by editing the text right where it is.</span></li>
+      <li><span><strong>Swap a photo</strong> by replacing the image with one from your uploads.</span></li>
+      <li><span><strong>Move, add or remove things</strong> freely; it’s fine if the layout gets messy.</span></li>
+      <li><span><strong>Leave a comment</strong> for anything harder to show, like “make this section shorter” or “add the Ramadan program here”.</span></li>
+      <li><span><strong>Say when you’re done</strong> so the changes can be put on the website. Each round gets a fresh copy.</span></li>
+    </ol>
+    <p class="small" style="margin-top:32px">Fonts and spacing here are close to the website, not exact. Menus and the phone layout aren’t shown.</p>
+  </div>
+</section>"""
+
+
+def write_canva_mirror(pages, site_url):
+    """dist/canva.html: every page as one Canva page, for Canva's "import from URL".
+
+    Sabrina edits and comments in the imported design; changes are applied back
+    to src/ by hand (see README, "Suggesting changes in Canva")."""
+    head_end = None
+    by_path = {p: (label, html) for p, label, html in pages}
+    sections = [CANVA_GUIDE]
+    for path in CANVA_ORDER:
+        if path not in by_path:
+            continue
+        label, html = by_path[path]
+        if head_end is None:
+            head_end = html.split("<body")[0]
+        header = re.search(r"<header.*?</header>", html, re.S).group(0)
+        main = re.search(r"<main[^>]*>(.*)</main>", html, re.S).group(1)
+        footer = re.search(r"<footer.*?</footer>", html, re.S).group(0) if path == "/" else ""
+        sections.append(f'<section class="canva-page" data-document-role="page" data-label="{escape(label)}">'
+                        f"{header}<main>{main}</main>{footer}</section>")
+    doc = head_end.replace('content="index, follow, max-image-preview:large"', 'content="noindex"')
+    doc = re.sub(r"<title>.*?</title>", "<title>KILF website, Canva copy</title>", doc)
+    doc += """<style>
+  body { margin: 0; width: 1440px; }
+  .canva-page { width: 1440px; background: var(--paper); overflow: hidden; }
+  .canva-page .site-header { position: static; }
+  .canva-guide { padding: 96px 0; }
+  .canva-guide h1 { margin-bottom: 24px; }
+  .canva-guide .ruled { max-width: 760px; margin-top: 40px; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+</style>
+<body>
+""" + "\n".join(sections) + "\n</body>\n</html>\n"
+    # absolute URLs so Canva can fetch every asset when it imports
+    origin = site_url.rstrip("/")
+    doc = re.sub(r'((?:href|src)=")/(?!/)', rf"\g<1>{origin}/", doc)
+    doc = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + ", ".join(
+        origin + e.strip() if e.strip().startswith("/") else e.strip() for e in m.group(1).split(",")) + '"', doc)
+    doc = doc.replace('url("../img/', f'url("{origin}/assets/img/')
+    (OUT / "canva.html").write_text(doc)
+
+
 def main():
     site = json.loads((ROOT / "site.json").read_text())
     layout = (SRC / "_layout.html").read_text()
@@ -147,6 +211,7 @@ def main():
     shutil.copy2(KIT / "favicon.ico", OUT / "favicon.ico")
 
     sitemap = []
+    canva_pages = []
     for page_file in sorted((SRC / "pages").rglob("*.html")):
         raw = page_file.read_text()
         m = META_RE.match(raw)
@@ -202,6 +267,9 @@ def main():
 
         if not meta.get("noindex"):
             sitemap.append((canonical, meta.get("priority", "0.7")))
+            canva_pages.append((path, "Home" if path == "/" else meta.get("canva_label") or meta["title"].split(" | ")[0].split(" — ")[0], html))
+
+    write_canva_mirror(canva_pages, site_url)
 
     today = date.today().isoformat()
     (OUT / "sitemap.xml").write_text(
@@ -215,7 +283,7 @@ def main():
         (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
         (OUT / ".nojekyll").write_text("")
     else:
-        (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {site_url}/sitemap.xml\n")
+        (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /canva.html\n\nSitemap: {site_url}/sitemap.xml\n")
     print(f"Built {len(sitemap)} pages into {OUT.relative_to(ROOT)}/")
 
     if "--serve" in sys.argv:
