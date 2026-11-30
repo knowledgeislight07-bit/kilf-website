@@ -24,6 +24,22 @@ Then open http://localhost:8000. The output goes to `dist/`. Python 3 is the onl
 - **`paypal_url`**: her PayPal payment link. Easiest option: log into PayPal → *Get Paid* → create a **PayPal.me** link or a **Pay Link / Donate button** and paste the URL. Until it's set, the Tuition page asks families to email for a link.
 - **`web3forms_key`** (optional): a free key from https://web3forms.com (enter `knowledgeislight07@gmail.com` and the key is emailed to you). With a key, the contact form sends messages straight to that inbox. Without one, the form opens the visitor's email app with the message pre-filled.
 
+## Suggesting changes in Canva
+
+Sabrina suggests website changes in Canva, without git. Each build writes `dist/canva.html`: every page at desktop width, each tagged as a Canva page, after a "How to suggest changes" page. It isn't linked anywhere, it's `noindex`, and `robots.txt` disallows it.
+
+A round:
+
+1. Deploy the concept site so `https://knowledgeislight07-bit.github.io/kilf-website/canva.html` is current.
+2. Import that URL into Canva (Canva connector `import-design-from-url`, design type `website`) as **"KILF Website — suggestions (round N)"**. File it in the Canva folder **KILF Website — suggestions** (`FAHcbMB6alM`), and move the previous round into **Old rounds (ignore)** (`FAHcbL8G_Zs`).
+3. Sabrina edits the text, swaps photos and leaves comments, then says she's done.
+4. Read the design (`read-design` for text and page previews, `list-comments` for comments). Compare it with the site and apply the changes in `src/`. Reply to each comment with what was done.
+5. Deploy, then start the next round with a fresh import.
+
+Nothing flows back automatically: the code in `src/` stays the source of truth.
+
+Known import limits: arch photos come in as plain rectangles (Canva doesn't import CSS masks), the small arch marks and list numbers are missing, and Canva substitutes the body font. These don't matter for suggestions.
+
 ## Hosting for free: Cloudflare Pages (recommended)
 
 Cloudflare Pages is free and supports the `_redirects` file. That file is what keeps the Google rankings (see below). GitHub Pages does **not** support it.
