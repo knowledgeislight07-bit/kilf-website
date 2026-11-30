@@ -1,2 +1,7 @@
 dist/
 __pycache__/
+
+# Other organisations' logos collected for design research: local reference only
+brand/research/refs/
+brand/research/contact_sheet.png
+brand/research/favicon_test_32px.png
