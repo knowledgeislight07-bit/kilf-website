@@ -133,6 +133,26 @@ CANVA_GUIDE = """<section class="canva-page canva-guide" data-document-role="pag
 </section>"""
 
 
+def strip_width_media(css):
+    """Remove every `@media (max-width: …)` block (they nest one level of braces)."""
+    out, i = [], 0
+    while True:
+        j = css.find("@media (max-width", i)
+        if j < 0:
+            return "".join(out) + css[i:]
+        out.append(css[i:j])
+        depth, k = 0, css.index("{", j)
+        while True:
+            if css[k] == "{":
+                depth += 1
+            elif css[k] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            k += 1
+        i = k + 1
+
+
 def write_canva_mirror(pages, site_url):
     """dist/canva.html: every page as one Canva page, for Canva's "import from URL".
 
@@ -152,6 +172,22 @@ def write_canva_mirror(pages, site_url):
         footer = re.search(r"<footer.*?</footer>", html, re.S).group(0) if path == "/" else ""
         sections.append(f'<section class="canva-page" data-document-role="page" data-label="{escape(label)}">'
                         f"{header}<main>{main}</main>{footer}</section>")
+    # Canva's importer turns list items into staggered bullets, so the copy uses
+    # divs instead: <li class="x"> becomes <div class="li x">, and the stylesheet's
+    # li/ul/ol selectors become .li/.ul/.ol. Only the Canva copy changes.
+    tag_re = r"(?<![\w-])(li|ul|ol)(?![\w-])"
+    css = re.sub(tag_re, r".\1", (SRC / "assets/css/site.css").read_text())
+    css = css.replace('url("../img/', 'url("' + site_url.rstrip("/") + '/assets/img/')
+    css = strip_width_media(css)  # always the desktop layout, whatever the importer's viewport
+
+    def delist(html):
+        html = re.sub(r"<(li|ul|ol)\s+class=\"([^\"]*)\"", r'<div class="\1 \2"', html)
+        html = re.sub(r"<(li|ul|ol)(?=[\s>])", r'<div class="\1"', html)
+        return re.sub(r"</(li|ul|ol)>", "</div>", html)
+
+    sections = [delist(s) for s in sections]
+    head_end = re.sub(r'<link rel="stylesheet" href="/assets/css/site\.css[^"]*">',
+                      "<style>\n" + css + "\n</style>", head_end)
     doc = head_end.replace('content="index, follow, max-image-preview:large"', 'content="noindex"')
     doc = re.sub(r"<title>.*?</title>", "<title>KILF website, Canva copy</title>", doc)
     doc += """<style>
