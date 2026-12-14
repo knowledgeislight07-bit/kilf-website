@@ -273,6 +273,19 @@ strong { font-weight: 600; }
 .flyer { margin: 0; }
 .flyer img { border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(22, 48, 46, .08); }
 
+/* Publications */
+.book-head { display: grid; grid-template-columns: 1fr minmax(260px, 360px); gap: 80px; align-items: center; }
+.book-head h1 { max-width: none; }
+.book-ar { font-family: var(--arabic); font-size: 2rem; line-height: 1.6; color: var(--ink); margin: 0 0 8px; text-align: left; }
+.book-sub { font: 400 1.375rem/1.35 var(--serif); font-style: italic; color: var(--ink); margin: 0; font-variation-settings: "opsz" 36; }
+.book-cover { margin: 0; }
+.book-cover img { width: 100%; border-radius: 3px; box-shadow: 0 1px 2px rgba(22, 48, 46, .14), 0 18px 44px rgba(22, 48, 46, .18); }
+.book-cover.small { width: 100%; max-width: 320px; justify-self: center; }
+.chapters > li { grid-template-columns: 48px 1fr auto; align-items: baseline; }
+.chapters .ar { font-family: var(--arabic); font-size: 1.25rem; line-height: 1.4; color: var(--text-2); margin-left: 12px; }
+.chapters .count { color: var(--muted); font-size: .9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.motto .ar { font-family: var(--arabic); font-size: clamp(1.625rem, 3vw, 2.125rem); line-height: 1.8; color: var(--text); margin: 0 0 16px; }
+
 /* Notice */
 .notice { background: var(--card); border: 1px solid var(--line); border-left: 2px solid var(--gold); border-radius: 4px 12px 12px 4px; padding: 20px 24px; color: var(--text-2); }
 
@@ -344,7 +357,9 @@ textarea { min-height: 160px; resize: vertical; }
 @media (max-width: 960px) {
   .wrap { padding: 0 24px; }
   .hero { padding: 40px 0 80px; }
-  .hero-grid, .split, .split.wide-left, .contact-grid, .flagship, .closing .closing-grid, .page-head-split { grid-template-columns: 1fr; }
+  .hero-grid, .split, .split.wide-left, .contact-grid, .flagship, .closing .closing-grid, .page-head-split, .book-head { grid-template-columns: 1fr; }
+  .book-head { gap: 48px; }
+  .book-head .book-cover { max-width: 300px; }
   .hero-grid { min-height: 0; gap: 56px; }
   .hero-visual { justify-self: center; max-width: 360px; margin: 0 auto; }
   .verse-card { left: -16px; bottom: 24px; }

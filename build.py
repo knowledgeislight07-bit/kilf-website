@@ -181,7 +181,7 @@ def brand_fonts_html(data):
 CANVA_ORDER = ["/", "/about/", "/islamic-foundations-program/",
                "/islamic-foundations-program/year-1/", "/islamic-foundations-program/year-2/",
                "/islamic-foundations-program/year-3/", "/islamic-foundations-program/year-4/",
-               "/sisters-circles/", "/community-programs/", "/enroll/", "/tuition/", "/contact/"]
+               "/sisters-circles/", "/community-programs/", "/enroll/", "/publications/", "/contact/"]
 
 CANVA_GUIDE = """<section class="canva-page canva-guide" data-document-role="page" data-label="How to suggest changes">
   <div class="wrap">

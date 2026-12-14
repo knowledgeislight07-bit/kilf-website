@@ -6,7 +6,7 @@ Static site for **knowledgeislight.us**. No Wix, no Squarespace, no monthly fee.
 
 | To change… | Edit |
 |---|---|
-| Email, phone, academic year, PayPal link, Google Form links | `site.json` |
+| Email, phone, academic year, Google Form links | `site.json` |
 | Page text | `src/pages/*.html` (plain HTML; the `<!--meta {...} -->` block at the top sets the Google title and description) |
 | Header, menu, footer | `src/_layout.html` |
 | Colors and fonts | `brand/tokens.json` (run `python3 build.py`; `/brand/` shows the result) |
@@ -20,9 +20,18 @@ python3 build.py --serve
 
 Then open http://localhost:8000. The output goes to `dist/`. Python 3 is the only requirement.
 
-### Two settings to fill in (`site.json`)
-- **`paypal_url`**: her PayPal payment link. Easiest option: log into PayPal → *Get Paid* → create a **PayPal.me** link or a **Pay Link / Donate button** and paste the URL. Until it's set, the Tuition page asks families to email for a link.
+### One setting to fill in (`site.json`)
 - **`web3forms_key`** (optional): a free key from https://web3forms.com (enter `knowledgeislight07@gmail.com` and the key is emailed to you). With a key, the contact form sends messages straight to that inbox. Without one, the form opens the visitor's email app with the message pre-filled.
+
+## Publications
+
+`src/pages/publications.html` presents *The Sought & The Promised*. Its text, chapter list and facts come from the book's files in the `kilf-press` project (`books/the-sought-and-the-promised/`), copied by hand. The cover is `out/cover-front.jpg` from there, converted to WebP:
+
+```bash
+cwebp -q 82 -resize 800 0 ~/Projects/kilf-press/books/the-sought-and-the-promised/out/cover-front.jpg -o src/assets/img/book-sought-promised-800.webp
+```
+
+When the book is out, replace the "Coming soon" wording and the email button with the links to buy and download it.
 
 ## Suggesting changes in Canva
 
