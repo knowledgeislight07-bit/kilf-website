@@ -133,6 +133,7 @@ strong { font-weight: 600; }
 .hero { padding: 64px 0 96px; }
 .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; min-height: calc(100svh - var(--header) - 160px); }
 .hero h1 { max-width: 14ch; }
+.hero-logo { width: clamp(112px, 11vw, 152px); height: auto; margin: 0 0 28px -3px; }
 .hero .lead { margin-top: 24px; }
 .hero-visual { position: relative; max-width: 460px; justify-self: end; width: 100%; margin-right: 14px; }
 .verse-card {
@@ -261,13 +262,11 @@ strong { font-weight: 600; }
 .closing .actions { margin-top: 0; }
 .closing .kicker { color: var(--gold-soft); }
 
-/* Blush moments */
-.section-blush, .program.blush, .page-head.blush { background: var(--blush); }
-.page-head.blush { border-bottom-color: var(--blush-line); }
-.program.blush { border-color: var(--blush-line); }
-.section-blush .kicker, .program.blush .kicker, .page-head.blush .kicker { color: var(--rose-text); }
-.section-blush cite { color: #7a5a53; }
-.program.blush .ruled > li, .page-head.blush + .section .ruled > li { border-color: var(--line); }
+/* Tinted moments: a wash of the logo's teal on the paper */
+.section-tint, .program.tint, .page-head.tint { background: var(--mist); }
+.page-head.tint { border-bottom-color: var(--mist-line); }
+.program.tint { border-color: var(--mist-line); }
+.section-tint .kicker, .program.tint .kicker, .page-head.tint .kicker { color: var(--ink); }
 
 /* Flyers */
 .flyer { margin: 0; }
@@ -344,6 +343,7 @@ textarea { min-height: 160px; resize: vertical; }
 .hero-copy > :nth-child(2) { animation-delay: 50ms; }
 .hero-copy > :nth-child(3) { animation-delay: 100ms; }
 .hero-copy > :nth-child(4) { animation-delay: 150ms; }
+.hero-copy > :nth-child(5) { animation-delay: 200ms; }
 .hero-visual { animation-delay: 120ms; }
 
 /* Responsive */
@@ -361,6 +361,11 @@ textarea { min-height: 160px; resize: vertical; }
   .book-head { gap: 48px; }
   .book-head .book-cover { max-width: 300px; }
   .hero-grid { min-height: 0; gap: 56px; }
+  /* one column: set the opening like a title page, on the centre line */
+  .hero-copy { text-align: center; }
+  .hero-logo { margin-left: auto; margin-right: auto; }
+  .hero h1, .hero .lead { margin-left: auto; margin-right: auto; }
+  .hero .actions { justify-content: center; }
   .hero-visual { justify-self: center; max-width: 360px; margin: 0 auto; }
   .verse-card { left: -16px; bottom: 24px; }
   .split { gap: 48px; }
@@ -384,6 +389,8 @@ textarea { min-height: 160px; resize: vertical; }
   .lead { font-size: 1.0625rem; }
   .actions .btn { flex: 1 1 100%; }
   .hero-visual { max-width: 300px; }
+  .hero-logo { width: 104px; margin-bottom: 24px; }
+  .hero .kicker { display: none; } /* the header, just above, already carries the name */
   .verse-card { left: -12px; width: 78%; padding: 16px; }
   .verse-card .ar { font-size: 1.5rem; }
   .defs, .pillars, .defs.three { grid-template-columns: 1fr; }

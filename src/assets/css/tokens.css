@@ -24,10 +24,9 @@
   --gold-text: #8a6414;
   --gold-soft: #e9d7a8;
 
-  /* sisters' programmes */
-  --blush: #f5e6df;
-  --blush-line: rgba(140, 66, 56, .16);
-  --rose-text: #8c4238;
+  /* tint */
+  --mist: #e3eae2;
+  --mist-line: rgba(15, 76, 74, .16);
 
   /* fonts */
   --serif: "Fraunces", Georgia, "Times New Roman", serif;

@@ -137,7 +137,7 @@ def contrast(fg, bg):
 
 
 # tokens whose contrast is shown on /brand/, and the token they sit on
-CONTRAST_ON = {"text": "paper", "text-2": "paper", "muted": "paper", "gold-text": "paper", "rose-text": "blush"}
+CONTRAST_ON = {"text": "paper", "text-2": "paper", "muted": "paper", "gold-text": "paper", "ink": "mist"}
 
 
 def brand_colors_html(data):
