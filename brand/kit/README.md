@@ -1,8 +1,6 @@
 # Knowledge Is Light Foundation: logo kit
 
-> **⚠ PENDING: native Arabic reader sign-off.** Before anything ships, a fluent Arabic reader (ideally a calligrapher) must confirm:
-> 1. **Reading order:** the marks read **العلم نور** ("knowledge is light"), *not* نور العلم ("the light of knowledge"). نور sits nested above العلم's stretched stroke.
-> 2. The rhombus above نور reads as the dot of ن.
+**Arabic reading confirmed (2026-12-14):** the mark reads **العلم نور** ("knowledge is light"), and the rhombus above نور reads as the dot of ن.
 
 **Chosen by the family on 2026-12-14:** the filled arch with the gold moon and soft-gold stars, and the dot of ن in the letters' cream.
 
