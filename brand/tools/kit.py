@@ -2,17 +2,20 @@
 # requires-python = ">=3.11"
 # dependencies = ["uharfbuzz>=0.40", "fonttools>=4.50", "skia-pathops>=0.8"]
 # ///
-"""Build the KILF logo kit into brand/kit/ from the approved concepts
-(round 6: D1a (a) = mark-mihrab, D3b (a) = mark-niche).
+"""Build the KILF logo kit into brand/kit/ from the chosen logo, the mihrab
+mark (chosen by the family on 2026-12-14).
 
   uv run brand/tools/kit.py
 
-Everything is flat filled outlines: letters, the gold dot, the arch, the
-gold arch line (stroked to an outline) and the Fraunces name. No fonts,
-strokes, gradients or masks are left in the SVGs. SVGs go through svgo
-(viewBox kept, ids/classes/data-* removed). Needs rsvg-convert, magick,
-svgo on PATH.
+Everything is flat filled outlines: letters, the dot of nun (the letters'
+cream), the arch, the gold arch line (stroked to an outline), the gold moon,
+the soft-gold stars and the Fraunces name. No fonts, strokes, gradients or
+masks are left in the SVGs. SVGs go through svgo (viewBox kept,
+ids/classes/data-* removed). Needs rsvg-convert, magick, svgo on PATH.
+
+Brand colours come from brand/tokens.json.
 """
+import json
 import math
 import os
 import shutil
@@ -26,21 +29,28 @@ import uharfbuzz as hb  # noqa: E402
 from fontTools.pens.statisticsPen import StatisticsPen  # noqa: E402
 from fontTools.pens.transformPen import TransformPen  # noqa: E402
 
-from stack import (FONTS, GOLD, INK, INK_DEEP, PAPER, ARCH_LINE, _amiri_dot, _mix,  # noqa: E402
-                   _arch_path, _half_arch, _minus, _op, _path, _poly, _xform, mihrab6,
-                   niche6, path_d, union)
+from stack import (FONTS, ARCH_LINE, _arch_path, _minus, _poly, _xform, mihrab6,  # noqa: E402
+                   path_d, union)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT = os.path.join(ROOT, "kit")
 PNG = os.path.join(KIT, "png")
 FRAUNCES = f"{FONTS}/latin-ofl/fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf"
 WHITE = "#ffffff"
+
+# brand colours: brand/tokens.json is the single source (stack.py's own
+# constants are not used)
+with open(os.path.join(ROOT, "tokens.json")) as _f:
+    _T = json.load(_f)["tokens"]
+INK, INK_DEEP, GOLD, GOLD_SOFT, PAPER = (_T[k]["value"] for k in
+                                         ("ink", "ink-deep", "gold", "gold-soft", "paper"))
 NAME_LINES = ("Knowledge Is Light", "Foundation")
 # Fraunces as the site sets it (site.css: weight 500, high optical size,
 # SOFT and WONK at their defaults)
 NAME_AXES = {"wght": 500, "opsz": 96, "SOFT": 0, "WONK": 0}
 # reversed mihrab: the niche one step lighter than the ink-deep ground
-NICHE_ON_DARK = _mix(INK, PAPER, 0.08)
+# (ink mixed 8% towards paper; the value is kept in tokens.json)
+NICHE_ON_DARK = _T["niche-on-dark"]["value"]
 
 
 # ---------------------------------------------------------------- geometry
@@ -70,6 +80,58 @@ def _translate(path, dx, dy):
 
 def _scale(path, k):
     return _xform(path, (k, 0, 0, k, 0, 0))
+
+
+def _crescent(cx, cy, R, off=0.42, rin=0.86, ang=-35):
+    """outer disc minus a shifted inner disc; the opening faces `ang` degrees"""
+    a = math.radians(ang)
+    ix, iy, r = cx + off * R * math.cos(a), cy + off * R * math.sin(a), rin * R
+    pts = []
+    for i in range(720):
+        t = 2 * math.pi * i / 720
+        x, y = cx + R * math.cos(t), cy + R * math.sin(t)
+        if (x - ix) ** 2 + (y - iy) ** 2 > r * r:
+            pts.append((t, x, y))
+    ts = [p[0] for p in pts]
+    gaps = [(ts[(i + 1) % len(ts)] - ts[i]) % (2 * math.pi) for i in range(len(ts))]
+    k = max(range(len(gaps)), key=lambda i: gaps[i])
+    outer = [(x, y) for _, x, y in pts[k + 1:] + pts[:k + 1]]
+    (x0, y0), (x1, y1) = outer[0], outer[-1]
+    t0, t1 = math.atan2(y0 - iy, x0 - ix), math.atan2(y1 - iy, x1 - ix)
+    inner = []
+    for sgn in (1, -1):
+        span = (sgn * (t0 - t1)) % (2 * math.pi)
+        cand = [(ix + r * math.cos(t1 + sgn * span * j / 200),
+                 iy + r * math.sin(t1 + sgn * span * j / 200)) for j in range(201)]
+        if (cand[100][0] - cx) ** 2 + (cand[100][1] - cy) ** 2 <= R * R:
+            inner = cand
+            break
+    return _poly(outer + inner)
+
+
+def _soft_star(cx, cy, R, n=5, ratio=0.46, rot=-90):
+    """5-point star with rounded corners, as one filled outline: the polygon
+    at radius R - w/2, stroked with width w (round joins) and unioned"""
+    w = R * 0.22
+    pts = []
+    for i in range(2 * n):
+        rr = (R - w / 2) * (1 if i % 2 == 0 else ratio)
+        t = math.radians(rot + 180 * i / n)
+        pts.append((cx + rr * math.cos(t), cy + rr * math.sin(t)))
+    poly = _poly(pts)
+    st = pathops.Path(poly)
+    st.stroke(w, pathops.LineCap.BUTT_CAP, pathops.LineJoin.ROUND_JOIN, 4)
+    st.convertConicsToQuads()
+    return _u(poly, st)
+
+
+MOON = (318, 318, 74, 0.42, 0.86, -30)
+STARS_MIHRAB = ((470, 222, 30), (500, 352, 19), (250, 180, 16))
+
+
+def sky(stars):
+    """the moon and the stars (each a flat path) in the arch's user space"""
+    return _crescent(*MOON), _u(*[_soft_star(*s) for s in stars])
 
 
 class Art:
@@ -118,33 +180,18 @@ def mihrab_parts():
     dot = union([p for p in comp.pieces if p.role == "dot"])
     arch = _arch_path(*comp.meta["arch"])
     line = _stroke_outline(_arch_path(*comp.meta["line"]), ARCH_LINE)
-    return dict(letters=letters, dot=dot, arch=arch, line=line,
+    moon, stars = sky(STARS_MIHRAB)
+    return dict(letters=letters, dot=dot, arch=arch, line=line, moon=moon, stars=stars,
                 centre=_area_centroid(arch), dot_h=dot.bounds[3] - dot.bounds[1])
-
-
-def niche_silhouette(meta):
-    """the region the niche's arch encloses (for its optical middle)"""
-    ax, half, spring, apex, base = meta["axis"], meta["half"], meta["spring"], meta["apex"], meta["base"]
-    right = _half_arch((ax + half, spring), (ax, apex), 48)
-    left = _half_arch((ax - half, spring), (ax, apex), 48)
-    pts = [(ax + half, base)] + right + left[::-1][1:] + [(ax - half, base)]
-    return _poly(pts)
-
-
-def niche_parts():
-    """D3b (a) from round 6, taken apart into flat layers."""
-    comp = niche6(nur="optical", kash=1250, tag="kit")
-    ink = union([p for p in comp.pieces if p.role == "ink"])
-    dot = union([p for p in comp.pieces if p.role == "dot"])
-    return dict(ink=ink, dot=dot, centre=_area_centroid(niche_silhouette(comp.meta)),
-                dot_h=dot.bounds[3] - dot.bounds[1])
 
 
 def mihrab_variant(P, v):
     m = 2 * P["dot_h"]                      # clear space: twice the dot's height
-    knock = _u(_minus(P["arch"], P["letters"], P["dot"]), P["line"])
+    knock = _u(_minus(P["arch"], P["letters"], P["dot"], P["moon"], P["stars"]), P["line"])
     if v == "color":
-        L = [(P["arch"], INK), (P["letters"], PAPER), (P["dot"], GOLD), (P["line"], GOLD)]
+        # the dot of nun takes the letters' colour; gold is for the sky and the line
+        L = [(P["arch"], INK), (P["letters"], PAPER), (P["dot"], PAPER), (P["line"], GOLD),
+             (P["moon"], GOLD), (P["stars"], GOLD_SOFT)]
         return Art(L, m, centre=P["centre"], dot_h=P["dot_h"])
     if v == "mono-ink":
         return Art([(knock, INK)], m, centre=P["centre"], dot_h=P["dot_h"])
@@ -152,23 +199,11 @@ def mihrab_variant(P, v):
         return Art([(knock, WHITE)], m, centre=P["centre"], dot_h=P["dot_h"])
     if v == "reversed":
         # on ink-deep: the niche stays teal (one step lighter than the
-        # ground), the letters cream, the gold line now carries the edge
-        L = [(P["arch"], NICHE_ON_DARK), (P["letters"], PAPER), (P["dot"], GOLD), (P["line"], GOLD)]
+        # ground), the letters and the dot of nun cream, the gold line now
+        # carries the edge
+        L = [(P["arch"], NICHE_ON_DARK), (P["letters"], PAPER), (P["dot"], PAPER), (P["line"], GOLD),
+             (P["moon"], GOLD), (P["stars"], GOLD_SOFT)]
         return Art(L, m, bg=INK_DEEP, centre=P["centre"], dot_h=P["dot_h"])
-    raise KeyError(v)
-
-
-def niche_variant(P, v):
-    m = 2 * P["dot_h"]
-    if v == "color":
-        return Art([(P["ink"], INK), (P["dot"], GOLD)], m, centre=P["centre"], dot_h=P["dot_h"])
-    if v == "mono-ink":
-        return Art([(_u(P["ink"], P["dot"]), INK)], m, centre=P["centre"], dot_h=P["dot_h"])
-    if v == "mono-white":
-        return Art([(_u(P["ink"], P["dot"]), WHITE)], m, centre=P["centre"], dot_h=P["dot_h"])
-    if v == "reversed":
-        return Art([(P["ink"], PAPER), (P["dot"], GOLD)], m, bg=INK_DEEP, centre=P["centre"],
-                   dot_h=P["dot_h"])
     raise KeyError(v)
 
 
@@ -239,16 +274,16 @@ def lockup(mark, kind, text_fill):
 
 # ---------------------------------------------------------------- icons
 
-def icon_simple(P, size=512, fill_frac=0.92, dot_scale=None):
-    """the arch alone with the gold dot on its axis: what survives 16-32 px"""
-    ax, ay, aw, ah = 0, 0, 400, 500
-    arch = _arch_path(ax, ay, aw, ah)
-    dot = _amiri_dot()
-    b = dot.bounds
-    dh = b[3] - b[1]
-    k = (dot_scale or 0.2) * ah / dh
-    dot = _xform(dot, (k, 0, 0, -k, -(b[0] + b[2]) / 2 * k + aw / 2, (b[1] + b[3]) / 2 * k + 0.56 * ah))
-    return Art([(arch, INK), (dot, GOLD)], 0)
+def icon_simple():
+    """the arch alone with a soft-gold moon: what survives 16-32 px. The moon
+    is placed in mihrab coordinates (arch 60..700 x 50..870) and mapped onto
+    the 400x500 arch."""
+    aw, ah = 400, 500
+    arch = _arch_path(0, 0, aw, ah)
+    k = aw / 640
+    cx, cy, R = 372, 440, 170
+    moon = _crescent((cx - 60) * k, (cy - 50) / 820 * ah, R * k, 0.42, 0.86, -30)
+    return Art([(arch, INK), (moon, GOLD_SOFT)], 0)
 
 
 def svg_to_png(svg, png, w=None, h=None, bg=None):
@@ -295,20 +330,18 @@ def main():
         shutil.rmtree(PNG)
     os.makedirs(PNG)
     for f in os.listdir(KIT):
-        if f.endswith((".svg", ".png", ".ico")):
+        if f.endswith((".svg", ".png", ".ico")) and f != "canva-preview.png":  # canva-preview.png is hand-made
             os.remove(os.path.join(KIT, f))
     tmp = tempfile.mkdtemp()
-    M, N = mihrab_parts(), niche_parts()
+    M = mihrab_parts()
     marks = {}
     for v in ("color", "mono-ink", "mono-white", "reversed"):
         marks[f"mark-mihrab-{v}"] = mihrab_variant(M, v)
-        marks[f"mark-niche-{v}"] = niche_variant(N, v)
     fills = {"color": INK, "mono-ink": INK, "mono-white": WHITE}
     lockups = {}
-    for fam, P, fn in (("mihrab", M, mihrab_variant), ("niche", N, niche_variant)):
-        for kind in ("horizontal", "stacked"):
-            for v, tf in fills.items():
-                lockups[f"lockup-{fam}-{kind}-{v}"] = lockup(fn(P, v), kind, tf)
+    for kind in ("horizontal", "stacked"):
+        for v, tf in fills.items():
+            lockups[f"lockup-mihrab-{kind}-{v}"] = lockup(mihrab_variant(M, v), kind, tf)
     svgs = {}
     for name, art in {**marks, **lockups}.items():
         svgs[name] = write_svg(name, art.svg(), tmp)
@@ -322,8 +355,8 @@ def main():
 
 
 def build_icons(M, tmp):
-    # favicon: the arch + gold dot (letters don't survive 16-32 px; tested)
-    fav = icon_simple(M)
+    # favicon: the arch + a soft-gold moon (letters don't survive 16-32 px; tested)
+    fav = icon_simple()
     fsvg = write_svg("favicon", fav.svg(frame=(512, 512, 0.94)), tmp)
     sizes = []
     for z in (16, 32, 48):
@@ -355,7 +388,7 @@ def build_og(lk, tmp):
 
 
 def build_preview(svgs, tmp):
-    """one board: marks and lockups on light and dark, plus the icons"""
+    """one board: the marks and lockups on light and dark, plus the icons"""
     def tile(name, h, bg):
         p = os.path.join(tmp, f"pv-{name}-{h}.png")
         svg_to_png(svgs[name], p, h=h)
@@ -373,11 +406,8 @@ def build_preview(svgs, tmp):
     dark = lambda n: INK_DEEP if ("white" in n or "reversed" in n) else PAPER   # noqa: E731
     rows = [
         row([f"mark-mihrab-{v}" for v in ("color", "mono-ink", "mono-white", "reversed")], 340, dark),
-        row([f"mark-niche-{v}" for v in ("color", "mono-ink", "mono-white", "reversed")], 340, dark),
-        row([f"lockup-mihrab-horizontal-{v}" for v in ("color", "mono-white")], 220, dark),
-        row([f"lockup-niche-horizontal-{v}" for v in ("color", "mono-white")], 220, dark),
-        row([f"lockup-mihrab-stacked-{v}" for v in ("color", "mono-ink", "mono-white")]
-            + [f"lockup-niche-stacked-{v}" for v in ("color", "mono-white")], 360, dark),
+        row([f"lockup-mihrab-horizontal-{v}" for v in ("color", "mono-ink", "mono-white")], 220, dark),
+        row([f"lockup-mihrab-stacked-{v}" for v in ("color", "mono-ink", "mono-white")], 360, dark),
     ]
     # icons at actual size on light and dark, plus the app icons
     icons = []

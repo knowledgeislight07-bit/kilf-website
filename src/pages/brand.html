@@ -1,0 +1,284 @@
+<!--meta
+{
+  "title": "Brand reference | Knowledge Is Light Foundation",
+  "description": "Working reference for the Knowledge Is Light Foundation logo, colours, type and components.",
+  "path": "/brand/",
+  "noindex": true,
+  "css": ["/assets/css/brand.css"]
+}
+-->
+<section class="page-head">
+  <div class="wrap">
+    <span class="kicker">Not linked from the site</span>
+    <h1>Brand reference</h1>
+    <p class="lead">The logo, colours, type and components, shown with the site’s own styles. Colours and fonts come from <code>brand/tokens.json</code>. Change a token or a component and this page changes with it.</p>
+  </div>
+</section>
+
+<section class="section" id="logo">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">1 · Logo</span>
+      <h2>One logo</h2>
+      <p>The mihrab mark: a teal arch with the words العلم نور in cream, a thin gold arch line, a gold moon and three soft-gold stars. The files are made by <code>brand/tools/kit.py</code> and live in <code>brand/kit/</code>.</p>
+    </div>
+
+    <div class="brand-tile brand-tile-hero">
+      <img src="/assets/brand/mark-mihrab-color.svg" style="--h:360px" alt="The colour mark: العلم نور in cream on a teal arch, with a gold moon and soft-gold stars">
+      <span class="small">Colour, on paper</span>
+    </div>
+
+    <h3>Marks</h3>
+    <div class="brand-grid brand-grid-3">
+      <figure class="brand-tile">
+        <img src="/assets/brand/mark-mihrab-mono-ink.svg" style="--h:200px" alt="The mark in one colour, ink, on paper">
+        <figcaption class="small">Mono ink, on paper. For when only one colour is possible.</figcaption>
+      </figure>
+      <figure class="brand-tile brand-dark">
+        <img src="/assets/brand/mark-mihrab-mono-white.svg" style="--h:200px" alt="The mark in white on a dark ground">
+        <figcaption class="small">Mono white, on ink deep. Also for photos.</figcaption>
+      </figure>
+      <figure class="brand-tile brand-dark">
+        <img src="/assets/brand/mark-mihrab-reversed.svg" style="--h:200px" alt="The reversed mark on a dark ground">
+        <figcaption class="small">Reversed, on ink deep. The file includes its own ground.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Lockups</h3>
+    <div class="brand-grid brand-grid-2">
+      <figure class="brand-tile">
+        <img src="/assets/brand/lockup-mihrab-horizontal-color.svg" style="--h:140px" alt="Horizontal lockup in colour: the mark with Knowledge Is Light Foundation beside it">
+        <figcaption class="small">Horizontal, colour, on paper. Headers, letterheads, signatures.</figcaption>
+      </figure>
+      <figure class="brand-tile brand-dark">
+        <img src="/assets/brand/lockup-mihrab-horizontal-mono-white.svg" style="--h:140px" alt="Horizontal lockup in white on a dark ground">
+        <figcaption class="small">Horizontal, mono white, on ink deep.</figcaption>
+      </figure>
+      <figure class="brand-tile">
+        <img src="/assets/brand/lockup-mihrab-stacked-color.svg" style="--h:260px" alt="Stacked lockup in colour: the mark with the name below it">
+        <figcaption class="small">Stacked, colour, on paper. Posters, social posts, covers.</figcaption>
+      </figure>
+      <figure class="brand-tile brand-dark">
+        <img src="/assets/brand/lockup-mihrab-stacked-mono-white.svg" style="--h:260px" alt="Stacked lockup in white on a dark ground">
+        <figcaption class="small">Stacked, mono white, on ink deep.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Favicon</h3>
+    <div class="brand-grid brand-grid-2">
+      <figure class="brand-tile">
+        <div class="brand-icons">
+          <img src="/assets/brand/favicon.svg" width="16" height="16" style="--h:16px" alt="Favicon at 16 pixels">
+          <img src="/assets/brand/favicon.svg" width="32" height="32" style="--h:32px" alt="Favicon at 32 pixels">
+          <img src="/assets/brand/favicon.svg" width="48" height="48" style="--h:48px" alt="Favicon at 48 pixels">
+        </div>
+        <figcaption class="small">16, 32 and 48 px, on paper. The arch with a soft-gold moon.</figcaption>
+      </figure>
+      <figure class="brand-tile brand-dark">
+        <div class="brand-icons">
+          <img src="/assets/brand/favicon.svg" width="16" height="16" style="--h:16px" alt="Favicon at 16 pixels on dark">
+          <img src="/assets/brand/favicon.svg" width="32" height="32" style="--h:32px" alt="Favicon at 32 pixels on dark">
+          <img src="/assets/brand/favicon.svg" width="48" height="48" style="--h:48px" alt="Favicon at 48 pixels on dark">
+        </div>
+        <figcaption class="small">16, 32 and 48 px, on ink deep.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Using the logo</h3>
+    <ol class="ruled">
+      <li><span>Use the full mark at 96 px tall or larger on screen, and 20 mm or larger in print. Below that, use the favicon.</span></li>
+      <li><span>Clear space is built into the files. Don’t crop it and don’t crowd it.</span></li>
+      <li><span>On a dark ground or a photo, use mono white or reversed.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="colour">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">2 · Colour</span>
+      <h2>Colour</h2>
+      <p>Generated from <code>brand/tokens.json</code> when the site is built. Contrast ratios use the WCAG formula. Normal-size text needs 4.5:1.</p>
+    </div>
+    {{brand_colors}}
+  </div>
+</section>
+
+<section class="section" id="type">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">3 · Type</span>
+      <h2>Type</h2>
+      <p>Three families, loaded from Google Fonts in the page layout.</p>
+    </div>
+    {{brand_fonts}}
+
+    <h3>Fraunces</h3>
+    <div class="brand-specimen">
+      <div><h1>Knowledge is light</h1><p class="small">h1: 40 to 64 px, weight 400, line height 1.06</p></div>
+      <div><h2>Knowledge is light</h2><p class="small">h2: 32 to 44 px, weight 400, line height 1.12</p></div>
+      <div><h3>Knowledge is light</h3><p class="small">h3: 22 px, weight 500, line height 1.3</p></div>
+    </div>
+
+    <h3>Instrument Sans</h3>
+    <div class="brand-specimen">
+      <div><p class="lead">Live online classes taught by qualified ‘Alimaat, held in the evenings from August to June.</p><p class="small">Lead: 19 px, second text colour, line height 1.6</p></div>
+      <div><p>Live online classes taught by qualified ‘Alimaat, held in the evenings from August to June.</p><p class="small">Body: 17 px, text colour, line height 1.65</p></div>
+      <div><p class="small">Live online classes taught by qualified ‘Alimaat.</p><p class="small">Small: 14 px, muted, line height 1.5</p></div>
+      <div><span class="kicker">Knowledge Is Light Foundation</span><p class="small">Kicker: 15 px, weight 500, gold text</p></div>
+    </div>
+
+    <h3>Amiri</h3>
+    <div class="brand-specimen">
+      <div>
+        <div class="verse-card brand-static">
+          <p class="ar" lang="ar">العلم نور</p>
+        </div>
+        <p class="small">Verse card Arabic: 30 px, line height 1.7</p>
+      </div>
+      <div>
+        <div class="verse-card brand-static">
+          <p class="ar" lang="ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</p>
+        </div>
+        <p class="small">The same size, with vowel marks</p>
+      </div>
+      <div>
+        <ul class="pillars brand-pillars">
+          <li><span class="ar" lang="ar">العلم نور</span><strong>Pillar label</strong><span>Short description</span></li>
+        </ul>
+        <p class="small">Pillar Arabic: 26 px, line height 1.5, gold text</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="components">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">4 · Components</span>
+      <h2>Components</h2>
+      <p>Each example uses the same class names and markup as the site’s pages.</p>
+    </div>
+
+    <h3>Buttons</h3>
+    <div class="brand-grid brand-grid-2">
+      <div class="brand-sample">
+        <div class="actions">
+          <a class="btn btn-primary" href="#components">Primary</a>
+          <a class="btn btn-secondary" href="#components">Secondary</a>
+        </div>
+        <p class="small">On a light ground</p>
+      </div>
+      <div class="brand-sample brand-dark on-dark">
+        <div class="actions">
+          <a class="btn btn-primary" href="#components">Primary</a>
+          <a class="btn btn-secondary" href="#components">Secondary</a>
+        </div>
+        <p class="small">Inside <code>.on-dark</code></p>
+      </div>
+    </div>
+
+    <h3>Kicker, heading and lead</h3>
+    <div class="brand-sample">
+      <div class="section-head">
+        <span class="kicker">Why Knowledge Is Light</span>
+        <h2>Serious study, designed for real life</h2>
+        <p class="lead">Taught by graduates of traditional Islamic seminaries with years of teaching experience.</p>
+      </div>
+    </div>
+
+    <h3>Card</h3>
+    <div class="brand-sample brand-narrow">
+      <article class="program">
+        <img src="/assets/img/minaret-sunset-800.webp" width="800" height="521" alt="A minaret silhouetted against a golden sunset" loading="lazy">
+        <div class="program-body">
+          <span class="kicker">Classes · Workshops · Seminars</span>
+          <h3>Community Programs</h3>
+          <p>Classes and learning circles for masjids, schools and community groups.</p>
+          <a class="text-link" href="#components">Topics and requests →</a>
+        </div>
+      </article>
+    </div>
+
+    <h3>Verse card</h3>
+    <div class="brand-sample brand-narrow">
+      <div class="verse-card brand-static">
+        <p class="ar" lang="ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</p>
+        <p class="en">“Say: My Lord, increase me in knowledge”</p>
+        <cite>Qur’an 20:114</cite>
+      </div>
+    </div>
+
+    <h3>Arch line and arch mark</h3>
+    <div class="brand-grid brand-grid-2">
+      <div class="brand-sample">
+        <div class="brand-arch">
+          <figure class="arch">
+            <img src="/assets/img/mosque-interior-800.webp" width="800" height="1000" alt="A quiet masjid prayer hall with green carpet, seen through glass" loading="lazy">
+            {{arch_line}}
+          </figure>
+        </div>
+        <p class="small">A photo in the arch, framed by one gold line</p>
+      </div>
+      <div class="brand-sample">
+        <ul class="enroll-rows">
+          <li><span class="year">{{arch_mark}}Year 1</span></li>
+        </ul>
+        <p class="small">The small arch mark, as used before the year labels</p>
+      </div>
+    </div>
+
+    <h3>Year tabs</h3>
+    <div class="brand-sample">
+      <nav class="year-tabs" aria-label="Program years"><a href="#components">Year 1</a><a href="#components" aria-current="page">Year 2</a><a href="#components">Year 3</a><a href="#components">Year 4</a></nav>
+    </div>
+
+    <h3>Form field</h3>
+    <div class="brand-sample brand-narrow">
+      <div class="field"><label for="brand-email">Email</label><input id="brand-email" type="email" autocomplete="off" placeholder="name@example.com"></div>
+    </div>
+
+    <h3>Blush section</h3>
+    <div class="brand-sample brand-flush">
+      <section class="section-tight section-blush">
+        <div class="wrap motto">
+          <blockquote>Helping Muslims learn their Deen, live their Deen, and carry its light into the world</blockquote>
+          <cite>The goal of Knowledge Is Light Foundation</cite>
+        </div>
+      </section>
+    </div>
+
+    <h3>Dark closing section</h3>
+    <div class="brand-sample brand-flush">
+      <section class="closing on-dark">
+        <div class="wrap closing-grid">
+          <div>
+            <span class="kicker">Classes begin in August</span>
+            <h2>Enrollment is open</h2>
+            <p>Open to women and girls ages 13 and up.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#components">Enroll now</a>
+            <a class="btn btn-secondary" href="#components">Ask a question</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rules">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">5 · Rules</span>
+      <h2>Rules</h2>
+    </div>
+    <ol class="ruled narrow">
+      <li><span>Gold is for hairlines, the arch line and the moon only. Never fill a large area with it.</span></li>
+      <li><span>Don’t add gradients, shadows or outlines to the mark.</span></li>
+      <li><span>Don’t re-typeset or recolour the mark. Use the files as they are.</span></li>
+      <li><span>One logo. Programmes don’t get logos of their own.</span></li>
+      <li><span>Blush and rose are for sisters’ programmes only.</span></li>
+    </ol>
+  </div>
+</section>

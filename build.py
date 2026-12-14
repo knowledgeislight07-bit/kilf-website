@@ -13,6 +13,10 @@ How it works
   e.g. {{email}}, {{forms.year1}}, {{academic_year}}.
 * {{#if name}} ... {{else}} ... {{/if}} shows a section only when a value is set.
 * sitemap.xml and robots.txt are generated automatically.
+* Colours and fonts live in brand/tokens.json; every build regenerates
+  src/assets/css/tokens.css from it (brand/tools/tokens.py).
+* A page whose meta block has "noindex": true is left out of the sitemap and
+  the Canva copy. "css": [...] loads extra stylesheets on that page only.
 """
 import json
 import os
@@ -25,11 +29,18 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "brand" / "tools"))
+import tokens as brand_tokens  # noqa: E402  (writes src/assets/css/tokens.css)
+
 SRC = ROOT / "src"
 OUT = ROOT / "dist"
 KIT = ROOT / "brand" / "kit"
 BRAND_FILES = ["favicon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png",
-               "og-image.png", "mark-mihrab-reversed.svg", "mark-mihrab-color.svg"]
+               "og-image.png", "mark-mihrab-reversed.svg", "mark-mihrab-color.svg",
+               # shown on /brand/
+               "mark-mihrab-mono-ink.svg", "mark-mihrab-mono-white.svg",
+               "lockup-mihrab-horizontal-color.svg", "lockup-mihrab-horizontal-mono-white.svg",
+               "lockup-mihrab-stacked-color.svg", "lockup-mihrab-stacked-mono-white.svg"]
 
 META_RE = re.compile(r"^\s*<!--meta\s*(\{.*?\})\s*-->", re.S)
 IF_RE = re.compile(r"\{\{#if ([\w.]+)\}\}(.*?)(?:\{\{else\}\}(.*?))?\{\{/if\}\}", re.S)
@@ -110,6 +121,63 @@ def org_ld(site):
     }
 
 
+def _rgb(hexv):
+    h = hexv.lstrip("#")
+    return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+
+
+def contrast(fg, bg):
+    """WCAG 2.x contrast ratio of two #rrggbb colours."""
+    def lum(c):
+        r, g, b = [v / 255 for v in _rgb(c)]
+        f = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4  # noqa: E731
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+    a, b = sorted((lum(fg), lum(bg)), reverse=True)
+    return (a + 0.05) / (b + 0.05)
+
+
+# tokens whose contrast is shown on /brand/, and the token they sit on
+CONTRAST_ON = {"text": "paper", "text-2": "paper", "muted": "paper", "gold-text": "paper", "rose-text": "blush"}
+
+
+def brand_colors_html(data):
+    """Colour swatches for /brand/, generated from brand/tokens.json."""
+    toks, out = data["tokens"], []
+    for gid, gname in data["groups"].items():
+        if gid == "font":
+            continue
+        out.append(f'<h3>{escape(gname)}</h3>\n<ul class="brand-colors">')
+        for k, t in toks.items():
+            if t["group"] != gid:
+                continue
+            extra = ""
+            bg = CONTRAST_ON.get(k)
+            if bg and t["value"].startswith("#") and toks[bg]["value"].startswith("#"):
+                extra = (f'<span class="brand-contrast">{contrast(t["value"], toks[bg]["value"]):.1f}:1 '
+                         f'on {escape(toks[bg]["name"].lower())}</span>')
+            out.append(
+                f'<li><span class="brand-swatch"><span style="background:var(--{k})"></span></span>'
+                f'<span class="brand-name"><strong>{escape(t["name"])}</strong><code>--{k}</code></span>'
+                f'<code class="brand-value">{escape(t["value"])}</code>'
+                f'<span class="brand-role">{escape(t["role"])}{extra}</span></li>')
+        out.append("</ul>")
+    return "\n".join(out)
+
+
+def brand_fonts_html(data):
+    out = ['<ul class="brand-colors">']
+    for k, t in data["tokens"].items():
+        if t["group"] != "font":
+            continue
+        out.append(
+            f'<li><span class="brand-swatch brand-aa" style="font-family:var(--{k})" aria-hidden="true">Aa</span>'
+            f'<span class="brand-name"><strong>{escape(t["name"])}</strong><code>--{k}</code></span>'
+            f'<code class="brand-value">{escape(t["value"])}</code>'
+            f'<span class="brand-role">{escape(t["role"])}</span></li>')
+    out.append("</ul>")
+    return "\n".join(out)
+
+
 CANVA_ORDER = ["/", "/about/", "/islamic-foundations-program/",
                "/islamic-foundations-program/year-1/", "/islamic-foundations-program/year-2/",
                "/islamic-foundations-program/year-3/", "/islamic-foundations-program/year-4/",
@@ -176,7 +244,7 @@ def write_canva_mirror(pages, site_url):
     # divs instead: <li class="x"> becomes <div class="li x">, and the stylesheet's
     # li/ul/ol selectors become .li/.ul/.ol. Only the Canva copy changes.
     tag_re = r"(?<![\w-])(li|ul|ol)(?![\w-])"
-    css = re.sub(tag_re, r".\1", (SRC / "assets/css/site.css").read_text())
+    css = re.sub(tag_re, r".\1", (SRC / "assets/css/tokens.css").read_text() + (SRC / "assets/css/site.css").read_text())
     css = css.replace('url("../img/', 'url("' + site_url.rstrip("/") + '/assets/img/')
     css = strip_width_media(css)  # always the desktop layout, whatever the importer's viewport
 
@@ -186,6 +254,7 @@ def write_canva_mirror(pages, site_url):
         return re.sub(r"</(li|ul|ol)>", "</div>", html)
 
     sections = [delist(s) for s in sections]
+    head_end = re.sub(r'<link rel="stylesheet" href="/assets/css/tokens\.css[^"]*">\n', "", head_end)
     head_end = re.sub(r'<link rel="stylesheet" href="/assets/css/site\.css[^"]*">',
                       "<style>\n" + css + "\n</style>", head_end)
     doc = head_end.replace('content="index, follow, max-image-preview:large"', 'content="noindex"')
@@ -211,6 +280,8 @@ def write_canva_mirror(pages, site_url):
 
 
 def main():
+    brand_tokens.write()
+    token_data = brand_tokens.load()
     site = json.loads((ROOT / "site.json").read_text())
     layout = (SRC / "_layout.html").read_text()
     # Preview mode (e.g. GitHub Pages concept): PREVIEW_URL=https://user.github.io/repo
@@ -261,6 +332,8 @@ def main():
         ctx.update(meta)
         ctx["arch_line"] = ARCH_LINE
         ctx["arch_mark"] = ARCH_MARK
+        ctx["brand_colors"] = brand_colors_html(token_data)
+        ctx["brand_fonts"] = brand_fonts_html(token_data)
         ctx["today"] = date.today().isoformat()
         ctx["year"] = date.today().year
 
@@ -291,11 +364,16 @@ def main():
         ctx["body_class"] = meta.get("body_class", "")
 
         ctx["css_v"] = asset_hash("assets/css/site.css")
+        ctx["tokens_v"] = asset_hash("assets/css/tokens.css")
         ctx["js_v"] = asset_hash("assets/js/site.js")
         html = NAV_RE.sub(lambda m2: 'aria-current="page"' if meta.get("nav") == m2.group(1) else "", layout)
         # render layout; content is already rendered, protect it from a second pass
         html = html.replace("{{content}}", "\x00CONTENT\x00")
         html = render(html, ctx).replace("\x00CONTENT\x00", ctx["content"])
+        for css_path in meta.get("css", []):  # page-only stylesheets
+            tag = f'<link rel="stylesheet" href="{css_path}?v={asset_hash(css_path.removeprefix("/"))}">\n'
+            html = re.sub(r'(<link rel="stylesheet" href="/assets/css/site\.css[^"]*">\n)',
+                          lambda m3: m3.group(1) + tag, html, count=1)
 
         dest = OUT / (path.lstrip("/") + "index.html" if path.endswith("/") else path.lstrip("/"))
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -319,7 +397,7 @@ def main():
         (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
         (OUT / ".nojekyll").write_text("")
     else:
-        (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /canva.html\n\nSitemap: {site_url}/sitemap.xml\n")
+        (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /canva.html\nDisallow: /brand/\n\nSitemap: {site_url}/sitemap.xml\n")
     print(f"Built {len(sitemap)} pages into {OUT.relative_to(ROOT)}/")
 
     if "--serve" in sys.argv:

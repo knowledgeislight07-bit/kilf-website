@@ -3,36 +3,7 @@
    Cream paper, deep-teal ink, gold leaf used only as thin arch hairlines. */
 
 :root {
-  /* warm paper ramp */
-  --paper: #f7f3ea;
-  --card: #fdfbf6;
-  --raised: #efe8da;
-  --line: rgba(22, 48, 46, .11);
-  --line-strong: rgba(22, 48, 46, .2);
-
-  /* text roles */
-  --text: #16302e;
-  --text-2: #4c5b58;
-  --muted: #6b7672;
-
-  /* brand */
-  --ink: #0f4c4a;          /* primary action, links */
-  --ink-hover: #0b3a38;
-  --ink-deep: #0c2f2e;     /* footer, closing section */
-  --gold: #b8862b;         /* hairlines only */
-  --gold-text: #8a6414;    /* small accent text, 4.9:1 on paper */
-  --gold-soft: #e9d7a8;    /* gold on dark */
-
-  /* blush from the org's outreach flyers (Sisters' Circle, Ramadan Renewal);
-     used only on sisters-facing moments */
-  --blush: #f5e6df;
-  --blush-line: rgba(140, 66, 56, .16);
-  --rose-text: #8c4238;    /* 5.4:1 on blush */
-
-  --serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --arabic: "Amiri", "Traditional Arabic", serif;
-
+  /* colours and fonts: src/assets/css/tokens.css, generated from brand/tokens.json */
   --ease: cubic-bezier(.22, 1, .36, 1);
   --wrap: 1200px;
   --header: 72px;

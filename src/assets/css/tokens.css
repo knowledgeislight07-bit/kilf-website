@@ -1,0 +1,36 @@
+/* GENERATED FILE. Do not edit.
+   Source: brand/tokens.json. Regenerate with `python3 build.py`
+   (or `python3 brand/tools/tokens.py`). */
+
+:root {
+  /* paper */
+  --paper: #f7f3ea;
+  --card: #fdfbf6;
+  --raised: #efe8da;
+  --line: rgba(22, 48, 46, .11);
+  --line-strong: rgba(22, 48, 46, .2);
+
+  /* text */
+  --text: #16302e;
+  --text-2: #4c5b58;
+  --muted: #6b7672;
+
+  /* brand */
+  --ink: #0f4c4a;
+  --ink-hover: #0b3a38;
+  --ink-deep: #0c2f2e;
+  --niche-on-dark: #225957;
+  --gold: #b8862b;
+  --gold-text: #8a6414;
+  --gold-soft: #e9d7a8;
+
+  /* sisters' programmes */
+  --blush: #f5e6df;
+  --blush-line: rgba(140, 66, 56, .16);
+  --rose-text: #8c4238;
+
+  /* fonts */
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --arabic: "Amiri", "Traditional Arabic", serif;
+}

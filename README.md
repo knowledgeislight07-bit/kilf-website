@@ -9,7 +9,7 @@ Static site for **knowledgeislight.us**. No Wix, no Squarespace, no monthly fee.
 | Email, phone, academic year, PayPal link, Google Form links | `site.json` |
 | Page text | `src/pages/*.html` (plain HTML; the `<!--meta {...} -->` block at the top sets the Google title and description) |
 | Header, menu, footer | `src/_layout.html` |
-| Colors and fonts | `src/assets/css/site.css` (the variables at the top) |
+| Colors and fonts | `brand/tokens.json` (run `python3 build.py`; `/brand/` shows the result) |
 | Images | `src/assets/img/` (logo and icons are copied from `brand/kit/` at build time) |
 
 Build and preview locally:
