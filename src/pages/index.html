@@ -75,6 +75,7 @@
         <p class="tagline">A Space to Learn, Reflect, and Grow Together</p>
         <p>Our Online Sisters’ Circles provide a welcoming and supportive space for Muslim women to come together, strengthen their connection with Allah, and engage in meaningful discussions about faith and everyday life.</p>
         <p>Through interactive sessions, we explore Islamic teachings, reflect on the Qur’an and Sunnah, and discuss topics relevant to the spiritual and personal growth of Muslim women.</p>
+        {{#if current_circle.title}}<p class="tagline">Current circle: {{current_circle.title}}, {{current_circle.when}}</p>{{/if}}
         <div class="actions">
           {{#if forms.sisters_circle}}<a class="btn btn-primary" href="{{forms.sisters_circle}}" rel="noopener">Join our Sisters’ Circles</a>{{else}}<a class="btn btn-primary" href="/sisters-circles/">Join our Sisters’ Circles</a>{{/if}}
         </div>

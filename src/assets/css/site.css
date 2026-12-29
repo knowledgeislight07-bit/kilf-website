@@ -318,6 +318,13 @@ strong { font-weight: 600; }
 /* Panel */
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 32px; }
 
+/* Current Sisters' Circle (text comes from site.json: current_circle) */
+.circle-now { display: grid; grid-template-columns: 1fr auto; gap: 32px 48px; align-items: center; border-left: 2px solid var(--gold); border-radius: 4px 16px 16px 4px; }
+.circle-now h2 { font-size: clamp(1.625rem, 2.6vw, 2rem); margin-bottom: 8px; }
+.circle-now .when { font: 600 1.125rem/1.45 var(--serif); color: var(--ink); }
+.circle-now p:last-child { color: var(--text-2); max-width: 44rem; }
+.section-tight + .section { border-top: 1px solid var(--line); }
+
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: start; }
 .methods { list-style: none; margin: 0 0 32px; padding: 0; border-top: 1px solid var(--line-strong); }
@@ -385,6 +392,7 @@ textarea { min-height: 160px; resize: vertical; }
   .hero-visual { justify-self: center; max-width: 360px; margin: 0 auto; }
   .verse-card { left: -16px; bottom: 24px; }
   .split { gap: 48px; }
+  .circle-now { grid-template-columns: 1fr; }
   .program-row { gap: 32px; }
   .program-row + .program-row { margin-top: 64px; }
   .program-row .flyer, .program-row .photo { max-width: 480px; }

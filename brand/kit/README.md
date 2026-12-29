@@ -41,7 +41,7 @@ Each comes in `color`, `mono-ink` and `mono-white`.
 
 | file | what |
 |---|---|
-| `favicon.svg`, `favicon.ico` (16, 32, 48) | **The arch plus a soft-gold moon (#e9d7a8).** Tested at 16, 32 and 48 px: the letters turn to noise below about 64 px; the dot was a speck; a star drops out; gold turns muddy on teal at 16 px, so the moon is soft gold. This is the small-size form of `mark-mihrab`. |
+| `favicon.svg`, `favicon.ico` (16, 32, 48) | **The arch plus a soft-gold moon and three soft-gold stars (#e9d7a8).** This is the small-size form of `mark-mihrab`, and the site header uses it at 40 px. The stars keep the full mark's arrangement (small upper left, large upper right, small right) but are drawn about twice as large, so they hold from 32 px up (changed 2026-12-28; it was the moon alone). Tested at 16, 32 and 48 px: the letters turn to noise below about 64 px; the dot was a speck; gold turns muddy on teal at 16 px, so the moon is soft gold. The 16 px image inside `favicon.ico` leaves the stars out, because they turn to specks there. |
 | `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png` | The full colour mihrab, centred on paper #f7f3ea (no transparency). The letters read at these sizes. |
 | `icon-maskable-512.png` | Same artwork at 58% of the canvas, so its corners stay inside the 80% safe-zone circle on paper. |
 | `og-image.png` (1200×630) | The horizontal mihrab lockup, centred on paper with generous margins. |
@@ -49,7 +49,7 @@ Each comes in `color`, `mono-ink` and `mono-white`.
 ## Sizes and spacing
 
 - **Minimum size, full marks (with letters):** about **96 px tall on screen** (letters are legible from there; at 64 px نور only just survives) and about **20 mm tall in print**.
-  - **Below 96 px, use `favicon.svg`** (arch + moon).
+  - **Below 96 px, use `favicon.svg`** (arch, moon and stars).
 - **Clear space:** twice the height of the dot of ن on every side. This is already built into every SVG's viewBox, about 7% of the mark's height. Keep at least that much free of other elements.
 
 ## Palette
@@ -62,7 +62,7 @@ The source is `brand/tokens.json`; the `/brand/` page on the built site shows ev
 | Ink deep | `#0c2f2e` | Dark ground (reversed versions) |
 | Niche on dark | `#225957` | The niche in the reversed version only |
 | Gold | `#b8862b` | The arch's thin line and the moon |
-| Gold soft | `#e9d7a8` | The stars (on teal and dark grounds) and the favicon moon; site accents |
+| Gold soft | `#e9d7a8` | The stars (on teal and dark grounds) and the favicon's moon and stars; site accents |
 | Paper | `#f7f3ea` | Letters and the dot of ن, icon backgrounds |
 
 ## Don'ts

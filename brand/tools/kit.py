@@ -274,16 +274,24 @@ def lockup(mark, kind, text_fill):
 
 # ---------------------------------------------------------------- icons
 
-def icon_simple():
-    """the arch alone with a soft-gold moon: what survives 16-32 px. The moon
-    is placed in mihrab coordinates (arch 60..700 x 50..870) and mapped onto
-    the 400x500 arch."""
+# The small mark, in the 400x500 arch: the moon, and the full mark's three
+# stars in the same arrangement (small upper left, large upper right, small
+# right), drawn about twice as large so they hold from 32 px up.
+ICON_MOON = (175, 270, 96)
+ICON_STARS = ((300, 170, 40), (318, 300, 26), (120, 130, 22))
+
+
+def icon_simple(stars=True):
+    """the arch with a soft-gold moon and stars: the small-size form of the
+    mark, used from 32 px (site header, favicon.svg). stars=False is the
+    16 px form, where the stars turn to specks."""
     aw, ah = 400, 500
     arch = _arch_path(0, 0, aw, ah)
-    k = aw / 640
-    cx, cy, R = 372, 440, 170
-    moon = _crescent((cx - 60) * k, (cy - 50) / 820 * ah, R * k, 0.42, 0.86, -30)
-    return Art([(arch, INK), (moon, GOLD_SOFT)], 0)
+    cx, cy, R = ICON_MOON
+    layers = [(arch, INK), (_crescent(cx, cy, R, 0.42, 0.86, -30), GOLD_SOFT)]
+    if stars:
+        layers.append((_u(*[_soft_star(*st) for st in ICON_STARS]), GOLD_SOFT))
+    return Art(layers, 0)
 
 
 def svg_to_png(svg, png, w=None, h=None, bg=None):
@@ -355,13 +363,16 @@ def main():
 
 
 def build_icons(M, tmp):
-    # favicon: the arch + a soft-gold moon (letters don't survive 16-32 px; tested)
-    fav = icon_simple()
-    fsvg = write_svg("favicon", fav.svg(frame=(512, 512, 0.94)), tmp)
+    # favicon: the arch + a soft-gold moon and stars (letters don't survive
+    # 16-32 px; tested). The 16 px size in the .ico drops the stars.
+    fsvg = write_svg("favicon", icon_simple().svg(frame=(512, 512, 0.94)), tmp)
+    f16 = os.path.join(tmp, "favicon-16.svg")
+    with open(f16, "w") as f:
+        f.write(icon_simple(stars=False).svg(frame=(512, 512, 0.94)))
     sizes = []
     for z in (16, 32, 48):
         p = os.path.join(tmp, f"fav{z}.png")
-        svg_to_png(fsvg, p, w=z, h=z)
+        svg_to_png(f16 if z == 16 else fsvg, p, w=z, h=z)
         sizes.append(p)
     subprocess.run(["magick", *sizes, os.path.join(KIT, "favicon.ico")], check=True)
     # app icons: the full colour mark (letters read from ~150 px up) on paper

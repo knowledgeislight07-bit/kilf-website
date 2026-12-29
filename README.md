@@ -7,6 +7,7 @@ Static site for **knowledgeislight.us**. No Wix, no Squarespace, no monthly fee.
 | To change… | Edit |
 |---|---|
 | Email, phone, academic year, Google Form links | `site.json` |
+| The current Sisters’ Circle (topic, day and time, blurb) | `current_circle` in `site.json`. It shows on the Sisters’ Circles page and the home page. Empty the `title` to hide it between circles. |
 | Page text | `src/pages/*.html` (plain HTML; the `<!--meta {...} -->` block at the top sets the Google title and description) |
 | Header, menu, footer | `src/_layout.html` |
 | Colors and fonts | `brand/tokens.json` (run `python3 build.py`; `/brand/` shows the result) |

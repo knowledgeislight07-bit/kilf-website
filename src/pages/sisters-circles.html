@@ -31,6 +31,22 @@
   </div>
 </section>
 
+{{#if current_circle.title}}
+<section class="section-tight">
+  <div class="wrap">
+    <div class="panel circle-now">
+      <div>
+        <span class="kicker">Current circle</span>
+        <h2>{{current_circle.title}}</h2>
+        <p class="when">{{current_circle.when}} · Online</p>
+        <p>{{current_circle.description}}</p>
+      </div>
+      <a class="btn btn-primary" href="{{forms.sisters_circle}}" rel="noopener">Register for the Zoom link</a>
+    </div>
+  </div>
+</section>
+{{/if}}
+
 <section class="section">
   <div class="wrap split top">
     <div>
@@ -55,7 +71,7 @@
     <div>
       <span class="kicker">Looking for structured study?</span>
       <h2>The Islamic Foundations Program</h2>
-      <p>A full four-year curriculum in Qur’an and Islamic Studies.</p>
+      <p>A full curriculum in Qur’an and Islamic Studies, one year at a time.</p>
     </div>
     <div class="actions"><a class="btn btn-primary" href="/islamic-foundations-program/">See the program</a></div>
   </div>
