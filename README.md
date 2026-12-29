@@ -22,8 +22,8 @@ python3 build.py --serve
 
 Then open http://localhost:8000. The output goes to `dist/`. Python 3 is the only requirement.
 
-### One setting to fill in (`site.json`)
-- **`web3forms_key`** (optional): a free key from https://web3forms.com (enter `knowledgeislight07@gmail.com` and the key is emailed to you). With a key, the contact form sends messages straight to that inbox. Without one, the form opens the visitor's email app with the message pre-filled.
+### The contact form (`site.json`)
+- **`web3forms_key`**: the access key of the form "Website contact form" in the Web3Forms account for `knowledgeislight07@gmail.com` (https://app.web3forms.com, free plan). The contact form posts to Web3Forms, which emails each message to that inbox. The key is public by design. If it is emptied, the form falls back to opening the visitor's email app with the message pre-filled.
 
 ## Publications
 
