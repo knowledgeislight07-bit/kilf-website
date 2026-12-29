@@ -357,7 +357,9 @@ def main():
             svg_to_png(svgs[name], os.path.join(PNG, f"{name}-{w}.png"), w=w)
         print("wrote", name)
     build_icons(M, tmp)
-    build_og(lockups["lockup-mihrab-horizontal-color"], tmp)
+    hz = lockups["lockup-mihrab-horizontal-color"]
+    build_banner(hz, tmp, "og-image", 1200, 630, 0.62)
+    build_banner(hz, tmp, "form-header", 1600, 400, 0.70)   # Google Forms header, 4:1
     build_preview(svgs, tmp)
     shutil.rmtree(tmp)
 
@@ -388,14 +390,15 @@ def build_icons(M, tmp):
     print("wrote icons")
 
 
-def build_og(lk, tmp):
+def build_banner(lk, tmp, name, w, h, frac):
+    # the horizontal lockup centred on paper, at a fixed pixel size
     art = Art(lk.layers, 0)
-    s = os.path.join(tmp, "og.svg")
+    s = os.path.join(tmp, name + ".svg")
     with open(s, "w") as f:
-        f.write(art.svg(frame=(1200, 630, 0.62)).replace(
-            "<path", f'<rect width="1200" height="630" fill="{PAPER}"/><path', 1))
-    svg_to_png(s, os.path.join(KIT, "og-image.png"), w=1200, h=630, bg=PAPER)
-    print("wrote og-image.png")
+        f.write(art.svg(frame=(w, h, frac)).replace(
+            "<path", f'<rect width="{w}" height="{h}" fill="{PAPER}"/><path', 1))
+    svg_to_png(s, os.path.join(KIT, name + ".png"), w=w, h=h, bg=PAPER)
+    print(f"wrote {name}.png")
 
 
 def build_preview(svgs, tmp):

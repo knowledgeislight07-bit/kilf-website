@@ -45,6 +45,7 @@ Each comes in `color`, `mono-ink` and `mono-white`.
 | `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png` | The full colour mihrab, centred on paper #f7f3ea (no transparency). The letters read at these sizes. |
 | `icon-maskable-512.png` | Same artwork at 58% of the canvas, so its corners stay inside the 80% safe-zone circle on paper. |
 | `og-image.png` (1200×630) | The horizontal mihrab lockup, centred on paper with generous margins. |
+| `form-header.png` (1600×400) | The same lockup on paper at 4:1, the shape Google Forms uses for a header image. Upload it under Customize theme → Header. |
 
 ## Sizes and spacing
 
