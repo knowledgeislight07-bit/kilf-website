@@ -13,7 +13,7 @@ How it works
   e.g. {{email}}, {{forms.year1}}, {{academic_year}}.
 * {{#if name}} ... {{else}} ... {{/if}} shows a section only when a value is set.
 * sitemap.xml and robots.txt are generated automatically.
-* Colours and fonts live in brand/tokens.json; every build regenerates
+* Colors and fonts live in brand/tokens.json; every build regenerates
   src/assets/css/tokens.css from it (brand/tools/tokens.py).
 * A page whose meta block has "noindex": true is left out of the sitemap and
   the Canva copy. "css": [...] loads extra stylesheets on that page only.
@@ -127,7 +127,7 @@ def _rgb(hexv):
 
 
 def contrast(fg, bg):
-    """WCAG 2.x contrast ratio of two #rrggbb colours."""
+    """WCAG 2.x contrast ratio of two #rrggbb colors."""
     def lum(c):
         r, g, b = [v / 255 for v in _rgb(c)]
         f = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4  # noqa: E731
@@ -141,7 +141,7 @@ CONTRAST_ON = {"text": "paper", "text-2": "paper", "muted": "paper", "gold-text"
 
 
 def brand_colors_html(data):
-    """Colour swatches for /brand/, generated from brand/tokens.json."""
+    """Color swatches for /brand/, generated from brand/tokens.json."""
     toks, out = data["tokens"], []
     for gid, gname in data["groups"].items():
         if gid == "font":
@@ -186,7 +186,7 @@ CANVA_GUIDE = """<section class="canva-page canva-guide" data-document-role="pag
     <span class="kicker">Knowledge Is Light Foundation website</span>
     <h1>How to suggest changes</h1>
     <p class="lead">Each page after this one is a copy of a page on the website. Edit it like any Canva design.
-    Your changes don’t go live on their own: they get applied to the real website afterwards.</p>
+    Your changes don’t go live on their own: they get applied to the real website afterward.</p>
     <ol class="ruled">
       <li><span><strong>Change the wording</strong> by editing the text right where it is.</span></li>
       <li><span><strong>Swap a photo</strong> by replacing the image with one from your uploads.</span></li>

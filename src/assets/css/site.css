@@ -3,14 +3,14 @@
    Cream paper, deep-teal ink, gold leaf used only as thin arch hairlines. */
 
 :root {
-  /* colours and fonts: src/assets/css/tokens.css, generated from brand/tokens.json */
+  /* colors and fonts: src/assets/css/tokens.css, generated from brand/tokens.json */
   --ease: cubic-bezier(.22, 1, .36, 1);
   --wrap: 1200px;
   --header: 72px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 104px; } /* anchors clear the sticky header */
 body {
   margin: 0; background: var(--paper); color: var(--text);
   font: 400 1.0625rem/1.65 var(--sans);
@@ -212,6 +212,7 @@ strong { font-weight: 600; }
 .defs h3 { font-size: 1.1875rem; margin-bottom: 8px; }
 .defs p { color: var(--text-2); font-size: 1rem; }
 .defs.three { grid-template-columns: repeat(3, 1fr); }
+.defs.two { grid-template-columns: repeat(2, 1fr); }
 
 /* Programs */
 .flagship { display: grid; grid-template-columns: 1fr 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
@@ -388,7 +389,7 @@ textarea { min-height: 160px; resize: vertical; }
   .book-head { gap: 48px; }
   .book-head .book-cover { max-width: 300px; }
   .hero-grid { min-height: 0; gap: 56px; }
-  /* one column: set the opening like a title page, on the centre line */
+  /* one column: set the opening like a title page, on the center line */
   .hero-copy { text-align: center; }
   .hero-logo { margin-left: auto; margin-right: auto; }
   .hero h1, .hero .lead { margin-left: auto; margin-right: auto; }
@@ -426,7 +427,7 @@ textarea { min-height: 160px; resize: vertical; }
   .hero .kicker { display: none; } /* the header, just above, already carries the name */
   .verse-card { left: -12px; width: 78%; padding: 16px; }
   .verse-card .ar { font-size: 1.5rem; }
-  .defs, .pillars, .defs.three { grid-template-columns: 1fr; }
+  .defs, .pillars, .defs.three, .defs.two { grid-template-columns: 1fr; }
   .defs > div, .pillars li, .defs > div:nth-child(even), .pillars li:nth-child(even) { padding: 20px 0; border-left: 0 !important; }
   .facts { grid-template-columns: 1fr; }
   .fact, .fact + .fact { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--line); }

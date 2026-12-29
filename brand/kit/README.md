@@ -11,7 +11,7 @@ To rebuild:
 - `python3 build.py` rebuilds `tokens.css` and the site.
 
 - **Pure outlines:** all SVGs are filled paths only. There is no live text, font dependency, stroke, gradient or mask. Andada Pro and Amiri are converted to outlines.
-- **Optimised:** SVGs are run through svgo with the viewBox kept, ids, classes and data attributes removed, and width/height removed so they scale to their container.
+- **Optimized:** SVGs are run through svgo with the viewBox kept, ids, classes and data attributes removed, and width/height removed so they scale to their container.
 - **PNGs:** every mark and lockup is exported at 512, 1024 and 2048 px wide in `png/`.
 - **Overview:** `preview.png` shows everything on light and dark.
 
@@ -22,7 +22,7 @@ To rebuild:
 | variant | background | notes |
 |---|---|---|
 | `-color` | light / paper #f7f3ea / white | Transparent background. Teal niche, cream letters and dot, gold arch line and moon, soft-gold stars. |
-| `-mono-ink` | light, when only one colour is possible | True single colour #0f4c4a: letters, dot, moon and stars knocked out of the arch (the background shows through), outer line in ink. Transparent. |
+| `-mono-ink` | light, when only one color is possible | True single color #0f4c4a: letters, dot, moon and stars knocked out of the arch (the background shows through), outer line in ink. Transparent. |
 | `-mono-white` | dark or photographic | Same artwork in #ffffff. |
 | `-reversed` | ink-deep #0c2f2e (the background is included in the file) | The niche goes one step lighter (#225957), so it still reads as a niche on the dark ground; cream letters and dot; the gold line now carries the edge; gold moon and soft-gold stars. |
 
@@ -33,7 +33,7 @@ Name: **Knowledge Is Light / Foundation**, Andada Pro weight 500 (the site's hea
 | lockup | use it for |
 |---|---|
 | `lockup-mihrab-horizontal-*` | Headers, letterheads, email signatures, wide placements. The name is left-aligned to the mark's right. The name block's middle sits on the arch's **optical middle** (the area centroid of the niche), not on its bbox middle. |
-| `lockup-mihrab-stacked-*` | Square or tall placements: posters, social posts, covers. The name is centred under the mark. |
+| `lockup-mihrab-stacked-*` | Square or tall placements: posters, social posts, covers. The name is centered under the mark. |
 
 Each comes in `color`, `mono-ink` and `mono-white`.
 
@@ -42,9 +42,9 @@ Each comes in `color`, `mono-ink` and `mono-white`.
 | file | what |
 |---|---|
 | `favicon.svg`, `favicon.ico` (16, 32, 48) | **The arch plus a soft-gold moon and three soft-gold stars (#e9d7a8).** This is the small-size form of `mark-mihrab`, and the site header uses it at 40 px. The stars keep the full mark's arrangement (small upper left, large upper right, small right) but are drawn about twice as large, so they hold from 32 px up (changed 2026-12-28; it was the moon alone). Tested at 16, 32 and 48 px: the letters turn to noise below about 64 px; the dot was a speck; gold turns muddy on teal at 16 px, so the moon is soft gold. The 16 px image inside `favicon.ico` leaves the stars out, because they turn to specks there. |
-| `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png` | The full colour mihrab, centred on paper #f7f3ea (no transparency). The letters read at these sizes. |
+| `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png` | The full color mihrab, centered on paper #f7f3ea (no transparency). The letters read at these sizes. |
 | `icon-maskable-512.png` | Same artwork at 58% of the canvas, so its corners stay inside the 80% safe-zone circle on paper. |
-| `og-image.png` (1200×630) | The horizontal mihrab lockup, centred on paper with generous margins. |
+| `og-image.png` (1200×630) | The horizontal mihrab lockup, centered on paper with generous margins. |
 | `form-header.png` (1600×400) | The same lockup on paper at 4:1, the shape Google Forms uses for a header image. Upload it under Customize theme → Header. |
 
 ## Sizes and spacing
@@ -55,7 +55,7 @@ Each comes in `color`, `mono-ink` and `mono-white`.
 
 ## Palette
 
-The source is `brand/tokens.json`; the `/brand/` page on the built site shows every colour, with roles and contrast ratios. This table covers the logo only.
+The source is `brand/tokens.json`; the `/brand/` page on the built site shows every color, with roles and contrast ratios. This table covers the logo only.
 
 | name | hex | role |
 |---|---|---|
@@ -68,13 +68,13 @@ The source is `brand/tokens.json`; the `/brand/` page on the built site shows ev
 
 ## Don'ts
 
-- **Don't recolour the dot, the moon or the stars** except as the variants above do. The dot takes the letters' colour in every variant.
+- **Don't recolor the dot, the moon or the stars** except as the variants above do. The dot takes the letters' color in every variant.
 - **Gold belongs to the arch line and the moon; soft gold to the stars.** Don't add more stars, move them, or put the cloud or the book into the mark; those stay on storybook material.
 - No gradients, glows, shadows, patterns or outlines added to the mark.
 - No stretching, squashing, rotating or re-spacing; scale proportionally only.
 - Don't re-typeset the Arabic or the name in a live font. Use the outlined files.
 - Don't separate نور from العلم, or move the dot.
-- Don't put the colour mark on busy photos. Use `-mono-white` or `-reversed`.
+- Don't put the color mark on busy photos. Use `-mono-white` or `-reversed`.
 - Don't use the full mark below 96 px. Use the favicon.
 
 ## The story

@@ -18,7 +18,7 @@ code { font: .9em ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .brand-dark .small, .brand-dark p, .brand-dark code { color: var(--gold-soft); }
 .brand-icons { display: flex; align-items: flex-end; gap: 32px; padding: 24px 0; }
 
-/* colour and font rows */
+/* color and font rows */
 .brand-colors { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
 .brand-colors > li {
   display: grid; grid-template-columns: 56px 200px 280px 1fr; gap: 24px; align-items: center;
