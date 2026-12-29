@@ -70,7 +70,7 @@ Her ranking comes mainly from the **domain name**, its age, and the links pointi
 1. **Same domain, same `www.` host**: every canonical URL in the build uses `https://www.knowledgeislight.us`.
 2. **301 redirects for every old Wix URL** (`src/_redirects`). For example, `/copy-of-about-us` goes to `/about/` and `/general-7` goes to `/islamic-foundations-program/`. Google moves each old page's ranking to its new address, and old links and QR-code flyers keep working.
 3. **Same core title**: the homepage title still leads with "Online Islamic Education … Knowledge Is Light Foundation".
-4. **Better on-page SEO than the Wix site:** each page has its own title and description, plus Open Graph tags for link previews. The build also adds structured data (`EducationalOrganization`/`NGO`, `Course` for each year, and breadcrumbs), an auto-generated `sitemap.xml` and `robots.txt`, and descriptive alt text. The pages are small and load fast, which Google rewards.
+4. **Better on-page SEO than the Wix site:** each page has its own title and description, plus Open Graph tags for link previews. The build also adds structured data (`EducationalOrganization`/`NGO`, `Course` for the program, and breadcrumbs), an auto-generated `sitemap.xml` and `robots.txt`, and descriptive alt text. The pages are small and load fast, which Google rewards.
 5. **After switching DNS (important):**
    - Set up **Google Search Console** for `knowledgeislight.us` (verify with a DNS TXT record in Cloudflare) and submit `https://www.knowledgeislight.us/sitemap.xml`.
    - Use *URL Inspection* → *Request indexing* on the homepage.

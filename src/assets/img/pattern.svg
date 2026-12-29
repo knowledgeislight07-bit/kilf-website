@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <!-- Eight-point star tiling, drawn for this site (replaces the Adobe Stock pattern used on Squarespace). -->
+  <g fill="none" stroke="#e9d7a8" stroke-opacity=".5" stroke-width="1.2">
+    <rect x="30" y="30" width="60" height="60"/><rect x="30" y="30" width="60" height="60" transform="rotate(45 60 60)"/>
+    <rect x="-30" y="-30" width="60" height="60"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(45 0 0)"/>
+    <rect x="90" y="-30" width="60" height="60"/><rect x="90" y="-30" width="60" height="60" transform="rotate(45 120 0)"/>
+    <rect x="-30" y="90" width="60" height="60"/><rect x="-30" y="90" width="60" height="60" transform="rotate(45 0 120)"/>
+    <rect x="90" y="90" width="60" height="60"/><rect x="90" y="90" width="60" height="60" transform="rotate(45 120 120)"/>
+    <rect x="48" y="-12" width="24" height="24" transform="rotate(45 60 0)"/>
+    <rect x="48" y="108" width="24" height="24" transform="rotate(45 60 120)"/>
+    <rect x="-12" y="48" width="24" height="24" transform="rotate(45 0 60)"/>
+    <rect x="108" y="48" width="24" height="24" transform="rotate(45 120 60)"/>
+  </g>
+</svg>
