@@ -104,7 +104,7 @@
           <li>Community responsibility</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-primary" href="/community-programs/">Request a Program</a>
+          {{#if forms.request_program}}<a class="btn btn-primary" href="{{forms.request_program}}" rel="noopener">Request a Program</a>{{else}}<a class="btn btn-primary" href="/community-programs/">Request a Program</a>{{/if}}
         </div>
       </div>
     </article>

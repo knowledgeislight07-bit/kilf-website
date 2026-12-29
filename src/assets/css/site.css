@@ -285,6 +285,9 @@ strong { font-weight: 600; }
 .page-head.tint { border-bottom-color: var(--mist-line); }
 .program.tint { border-color: var(--mist-line); }
 .section-tint .kicker, .program.tint .kicker, .page-head.tint .kicker { color: var(--ink); }
+.section-tint .defs { border-top-color: var(--mist-line); }
+.section-tint .defs > div + div { border-left-color: var(--mist-line); }
+.section-tint .section-head { max-width: 760px; }
 
 /* Flyers */
 .flyer { margin: 0; }

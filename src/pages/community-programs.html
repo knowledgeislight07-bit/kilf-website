@@ -59,7 +59,7 @@
       <h2>Request a program</h2>
     </div>
     <div class="actions">
-      <a class="btn btn-primary" href="/contact/">Request a program</a>
+      {{#if forms.request_program}}<a class="btn btn-primary" href="{{forms.request_program}}" rel="noopener">Request a program</a>{{else}}<a class="btn btn-primary" href="/contact/">Request a program</a>{{/if}}
       <a class="btn btn-secondary" href="mailto:{{email}}">Email us</a>
     </div>
   </div>
