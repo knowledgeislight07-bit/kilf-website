@@ -9,7 +9,7 @@ mark (chosen by the family on 2026-12-14).
 
 Everything is flat filled outlines: letters, the dot of nun (the letters'
 cream), the arch, the gold arch line (stroked to an outline), the gold moon,
-the soft-gold stars and the Fraunces name. No fonts, strokes, gradients or
+the soft-gold stars and the Andada Pro name. No fonts, strokes, gradients or
 masks are left in the SVGs. SVGs go through svgo (viewBox kept,
 ids/classes/data-* removed). Needs rsvg-convert, magick, svgo on PATH.
 
@@ -35,7 +35,8 @@ from stack import (FONTS, ARCH_LINE, _arch_path, _minus, _poly, _xform, mihrab6,
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT = os.path.join(ROOT, "kit")
 PNG = os.path.join(KIT, "png")
-FRAUNCES = f"{FONTS}/latin-ofl/fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf"
+# the site's heading serif (brand/tokens.json "serif"); from Google Fonts, OFL
+NAME_FONT = f"{FONTS}/latin-ofl/andadapro/AndadaPro[wght].ttf"
 WHITE = "#ffffff"
 
 # brand colours: brand/tokens.json is the single source (stack.py's own
@@ -45,9 +46,8 @@ with open(os.path.join(ROOT, "tokens.json")) as _f:
 INK, INK_DEEP, GOLD, GOLD_SOFT, PAPER = (_T[k]["value"] for k in
                                          ("ink", "ink-deep", "gold", "gold-soft", "paper"))
 NAME_LINES = ("Knowledge Is Light", "Foundation")
-# Fraunces as the site sets it (site.css: weight 500, high optical size,
-# SOFT and WONK at their defaults)
-NAME_AXES = {"wght": 500, "opsz": 96, "SOFT": 0, "WONK": 0}
+# Andada Pro as the site sets its headings (site.css: weight 500)
+NAME_AXES = {"wght": 500}
 # reversed mihrab: the niche one step lighter than the ink-deep ground
 # (ink mixed 8% towards paper; the value is kept in tokens.json)
 NICHE_ON_DARK = _T["niche-on-dark"]["value"]
@@ -210,8 +210,8 @@ def mihrab_variant(P, v):
 # ---------------------------------------------------------------- the name
 
 def latin_line(text, size, axes=NAME_AXES):
-    """one line of Fraunces as a path: left edge x=0, baseline y=0, y down"""
-    blob = hb.Blob.from_file_path(FRAUNCES)
+    """one line of the name font as a path: left edge x=0, baseline y=0, y down"""
+    blob = hb.Blob.from_file_path(NAME_FONT)
     font = hb.Font(hb.Face(blob))
     font.set_variations(axes)
     upem = font.face.upem
@@ -258,13 +258,13 @@ def lockup(mark, kind, text_fill):
     mh = y1 - y0
     layers = list(mark.layers)
     if kind == "horizontal":
-        size = 0.14 * mh
+        size = 0.125 * mh
         block, bw, bh = name_block(size, "left")
         gap = 0.15 * mh
         cy = mark.centre[1]
         layers.append((_translate(block, x1 + gap, cy - bh / 2), text_fill))
     else:
-        size = 0.092 * mh
+        size = 0.082 * mh
         block, bw, bh = name_block(size, "centre")
         gap = 0.09 * mh
         cx = (x0 + x1) / 2

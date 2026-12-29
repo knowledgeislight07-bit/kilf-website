@@ -10,7 +10,7 @@ To rebuild:
 - `uv run brand/tools/kit.py` rebuilds the logo files.
 - `python3 build.py` rebuilds `tokens.css` and the site.
 
-- **Pure outlines:** all SVGs are filled paths only. There is no live text, font dependency, stroke, gradient or mask. Fraunces and Amiri are converted to outlines.
+- **Pure outlines:** all SVGs are filled paths only. There is no live text, font dependency, stroke, gradient or mask. Andada Pro and Amiri are converted to outlines.
 - **Optimised:** SVGs are run through svgo with the viewBox kept, ids, classes and data attributes removed, and width/height removed so they scale to their container.
 - **PNGs:** every mark and lockup is exported at 512, 1024 and 2048 px wide in `png/`.
 - **Overview:** `preview.png` shows everything on light and dark.
@@ -28,7 +28,7 @@ To rebuild:
 
 ## Lockups
 
-Name: **Knowledge Is Light / Foundation**, Fraunces weight 500, optical size 96 (as on the site), on two lines. On one line it ran about 2.6× the mark's width, while the two lines balance the arch's height.
+Name: **Knowledge Is Light / Foundation**, Andada Pro weight 500 (the site's heading serif; it replaced Fraunces on 2026-12-28), on two lines. The font file is `~/.local/share/fonts/latin-ofl/andadapro/AndadaPro[wght].ttf`, from Google Fonts (OFL). On one line it ran about 2.6× the mark's width, while the two lines balance the arch's height.
 
 | lockup | use it for |
 |---|---|
