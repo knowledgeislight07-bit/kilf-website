@@ -1,6 +1,8 @@
-# Deploys a NON-INDEXED preview of the site to GitHub Pages on every push to main.
-# (The real site will be hosted on Cloudflare Pages at www.knowledgeislight.us — see README.)
-name: Deploy preview to GitHub Pages
+# Builds the site and deploys it to GitHub Pages on every push to main.
+# The site is served at https://www.knowledgeislight.us (custom domain set in the
+# repository's Settings -> Pages). To deploy a non-indexed preview under
+# <owner>.github.io/<repo> instead, set PREVIEW_URL on the build step (see build.py).
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -27,10 +29,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Build (preview mode)
+      - name: Build
         run: python3 build.py
-        env:
-          PREVIEW_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

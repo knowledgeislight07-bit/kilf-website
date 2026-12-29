@@ -219,6 +219,40 @@ def strip_width_media(css):
         i = k + 1
 
 
+def write_redirect_stubs(site_url, rebase, preview):
+    """GitHub Pages cannot send the 301s listed in src/_redirects, so each old
+    address also gets a tiny page that forwards at once to the new one. Google
+    reads an instant meta refresh plus the canonical link as a permanent move.
+    Hosts that do read _redirects (Cloudflare Pages, Netlify) answer with the
+    301 first and never serve these pages."""
+    n = 0
+    for line in (SRC / "_redirects").read_text().splitlines():
+        parts = line.split()
+        if len(parts) < 2 or parts[0].startswith("#") or "*" in parts[0] or ":" in parts[0]:
+            continue
+        old, new = parts[0], parts[1]
+        target = site_url + new
+        robots = '<meta name="robots" content="noindex">\n' if preview else ""
+        html = (
+            '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            f"<title>This page has moved</title>\n{robots}"
+            f'<link rel="canonical" href="{target}">\n'
+            f'<meta http-equiv="refresh" content="0; url={target}">\n'
+            f'<script>location.replace({json.dumps(target)} + location.search + location.hash);</script>\n'
+            f'</head>\n<body>\n<p>This page has moved to <a href="{target}">{target}</a>.</p>\n</body>\n</html>\n'
+        )
+        stem = old.strip("/")
+        if not stem:
+            continue
+        for dest in (OUT / (stem + ".html"), OUT / stem / "index.html"):
+            if dest.exists():  # a real page lives here; leave it alone
+                continue
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(html)
+        n += 1
+    return n
+
+
 def write_canva_mirror(pages, site_url):
     """dist/canva.html: every page as one Canva page, for Canva's "import from URL".
 
@@ -381,6 +415,7 @@ def main():
             sitemap.append((canonical, meta.get("priority", "0.7")))
             canva_pages.append((path, "Home" if path == "/" else meta.get("canva_label") or meta["title"].split(" | ")[0].split(" — ")[0], html))
 
+    write_redirect_stubs(site_url, rebase, bool(preview_url))
     write_canva_mirror(canva_pages, site_url)
 
     today = date.today().isoformat()
@@ -391,9 +426,9 @@ def main():
                   for u, p in sitemap)
         + "</urlset>\n"
     )
+    (OUT / ".nojekyll").write_text("")
     if preview_url:
         (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
-        (OUT / ".nojekyll").write_text("")
     else:
         (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /canva.html\nDisallow: /brand/\n\nSitemap: {site_url}/sitemap.xml\n")
     print(f"Built {len(sitemap)} pages into {OUT.relative_to(ROOT)}/")

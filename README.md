@@ -41,7 +41,7 @@ Sabrina suggests website changes in Canva, without git. Each build writes `dist/
 
 A round:
 
-1. Deploy the concept site so `https://knowledgeislight07-bit.github.io/kilf-website/canva.html` is current.
+1. Deploy the site so `https://www.knowledgeislight.us/canva.html` is current.
 2. Import that URL into Canva (Canva connector `import-design-from-url`, design type `website`) as **"KILF Website — suggestions (round N)"**. File it in the Canva folder **KILF Website — suggestions** (`FAHcbMB6alM`), and move the previous round into **Old rounds (ignore)** (`FAHcbL8G_Zs`).
 3. Sabrina edits the text, swaps photos and leaves comments, then says she's done.
 4. Read the design (`read-design` for text and page previews, `list-comments` for comments). Compare it with the site and apply the changes in `src/`. Reply to each comment with what was done.
@@ -51,30 +51,26 @@ Nothing flows back automatically: the code in `src/` stays the source of truth.
 
 Known import limits: arch photos come in as plain rectangles (Canva doesn't import CSS masks), the small arch marks and list numbers are missing, and Canva substitutes the body font. These don't matter for suggestions.
 
-## Hosting for free: Cloudflare Pages (recommended)
+## Hosting: GitHub Pages at www.knowledgeislight.us
 
-Cloudflare Pages is free and supports the `_redirects` file. That file is what keeps the Google rankings (see below). GitHub Pages does **not** support it.
+The site is free to host on GitHub Pages. Every push to `main` rebuilds and deploys it (`.github/workflows/pages.yml`).
 
-1. Push this folder to a GitHub repo.
-2. Go to Cloudflare dashboard → *Workers & Pages* → *Create* → *Pages* → *Connect to Git* and pick the repo.
-   - Build command: `python3 build.py`
-   - Build output directory: `dist`
-3. Deploy, then check the preview URL (`*.pages.dev`).
-4. **Domain:** `knowledgeislight.us` currently uses Wix's DNS (`ns10/ns11.wixdns.net`).
-   - If the domain was **bought through Wix**: in Wix go to *Domains* → *Transfer away from Wix*, get the transfer code, and transfer it to Cloudflare Registrar (at-cost, about $10/yr). Wait to cancel the Wix plan until the transfer completes.
-   - If it was bought elsewhere: add the site to Cloudflare (free plan), then change the nameservers at the registrar to the two Cloudflare gives you.
-   - Then in the Pages project → *Custom domains*, add both `www.knowledgeislight.us` and `knowledgeislight.us`. Add a redirect rule from the bare domain to `www.`, because Google has the `www.` version indexed.
+- **Domain:** `knowledgeislight.us` is registered at **Squarespace Domains**, and its DNS records are managed there (*Domains* → `knowledgeislight.us` → *DNS*). Until 2026-12-29 the nameservers pointed at Wix.
+- **Website records:** four `A` and four `AAAA` records on `@` for GitHub Pages, and a `CNAME` from `www` to `knowledgeislight07-bit.github.io`. GitHub redirects the bare domain to `www.`, which is the address Google has indexed.
+- **Email records:** the five Google `MX` records, plus the SPF and DKIM `TXT` records. Leave these alone, or mail to `@knowledgeislight.us` stops.
+- **Custom domain:** set to `www.knowledgeislight.us` in the repository's *Settings* → *Pages*, with *Enforce HTTPS* on.
+- **Preview builds:** set `PREVIEW_URL` when running `build.py` to build a copy that lives under another address and tells search engines not to index it.
 
 ## Keeping the #1 Google ranking
 
 Her ranking comes mainly from the **domain name**, its age, and the links pointing to it, not from Wix. Keeping the same domain carries all of that over. The steps below cover the rest:
 
 1. **Same domain, same `www.` host**: every canonical URL in the build uses `https://www.knowledgeislight.us`.
-2. **301 redirects for every old Wix URL** (`src/_redirects`). For example, `/copy-of-about-us` goes to `/about/` and `/general-7` goes to `/islamic-foundations-program/`. Google moves each old page's ranking to its new address, and old links and QR-code flyers keep working.
+2. **Every old Wix URL forwards to its new page** (`src/_redirects`). For example, `/copy-of-about-us` goes to `/about/` and `/general-7` goes to `/islamic-foundations-program/`. GitHub Pages cannot send a real 301, so the build writes a small forwarding page at each old address: an instant refresh plus a canonical link, which Google treats as a permanent move. Old links and QR-code flyers keep working. If the site ever moves to a host that reads `_redirects` (Cloudflare Pages, Netlify), the same file gives real 301s.
 3. **Same core title**: the homepage title still leads with "Online Islamic Education … Knowledge Is Light Foundation".
 4. **Better on-page SEO than the Wix site:** each page has its own title and description, plus Open Graph tags for link previews. The build also adds structured data (`EducationalOrganization`/`NGO`, `Course` for the program, and breadcrumbs), an auto-generated `sitemap.xml` and `robots.txt`, and descriptive alt text. The pages are small and load fast, which Google rewards.
 5. **After switching DNS (important):**
-   - Set up **Google Search Console** for `knowledgeislight.us` (verify with a DNS TXT record in Cloudflare) and submit `https://www.knowledgeislight.us/sitemap.xml`.
+   - Set up **Google Search Console** for `knowledgeislight.us` (verify with a DNS TXT record at Squarespace) and submit `https://www.knowledgeislight.us/sitemap.xml`.
    - Use *URL Inspection* → *Request indexing* on the homepage.
    - Check the *Pages* report over the next 2–4 weeks for 404s. A brief ranking wobble during that time is normal.
    - Keep `_redirects` in place permanently.
